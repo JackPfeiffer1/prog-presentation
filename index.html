@@ -7,15 +7,24 @@
 <title>The cat sat… · Jack &amp; Amir</title>
 <meta name="description" content="A live machine-learning presentation by Jack Pfeiffer and Amirkasra Esmaeilian.">
 <link rel="icon" href="site/static/assets/logo.svg">
-<link rel="preload" href="assets/media/cat-at-keyboard.jpg" as="image" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="assets/media/cat-at-keyboard-960.avif 960w, assets/media/cat-at-keyboard-1600.avif 1600w, assets/media/cat-at-keyboard-2400.avif 2400w" imagesizes="(max-aspect-ratio: 160/107) 149.54vh, 100vw">
 <link rel="preload" href="assets/type/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="deck.css?v=projection-2">
-<link rel="stylesheet" href="laptop-portal.css">
-<link rel="stylesheet" href="cat-finale.css?v=2">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link id="presentation-style" rel="stylesheet" href="runtime/presentation-54d91ebfa142.css">
 </head>
 <body>
-<main tabindex="-1" id="stage" aria-label="Machine learning presentation"></main>
+<main tabindex="-1" id="stage" aria-label="Machine learning presentation">
+  <section class="slide" data-slide="prediction" data-beat="0" aria-label="The first prediction">
+    <div class="surface"><div class="cat-scene">
+      <div class="photo-wall"><picture>
+        <source type="image/avif" srcset="assets/media/cat-at-keyboard-960.avif 960w, assets/media/cat-at-keyboard-1600.avif 1600w, assets/media/cat-at-keyboard-2400.avif 2400w" sizes="(max-aspect-ratio: 160/107) 149.54vh, 100vw">
+        <source type="image/webp" srcset="assets/media/cat-at-keyboard-960.webp 960w, assets/media/cat-at-keyboard-1600.webp 1600w, assets/media/cat-at-keyboard-2400.webp 2400w" sizes="(max-aspect-ratio: 160/107) 149.54vh, 100vw">
+        <img src="assets/media/cat-at-keyboard.jpg" width="2400" height="1605" fetchpriority="high" alt="">
+      </picture></div>
+      <a class="credit" href="https://commons.wikimedia.org/wiki/File:Cat_on_laptop_-_Just_Browsing.jpg" target="_blank" rel="noreferrer">Wilson Afonso · CC BY 2.0</a>
+      <div class="cat-copy"><h1>The cat<br><em>sat<span class="dots">…</span></em></h1></div>
+    </div></div>
+  </section>
+</main>
 <dialog id="index" aria-labelledby="index-title">
 <div class="menu-inner">
 <div class="menu-head"><h1 id="index-title">Go to slide<span>.</span></h1><button id="close-index" aria-label="Close slide menu">×</button></div>
@@ -28,6 +37,8 @@
 <div class="menu-inner"><h2 id="fs-title">Enter full screen</h2><p>The browser declined that request. Try the button below, or use your browser shortcut <kbd>F11</kbd>.</p><div class="fs-actions"><button type="button" data-retry>Enter full screen</button><button type="button" data-dismiss>Back to presentation</button></div></div>
 </dialog>
 <p class="sr" role="status" aria-live="polite" id="announce"></p>
-<script type="module" src="deck.js?v=projection-2"></script>
+<p id="load-error" class="load-message" role="alert" hidden>The presentation controls couldn’t load. <button type="button" onclick="location.reload()">Try again</button></p>
+<noscript><p class="load-message">Enable JavaScript to advance the presentation and run the demos.</p></noscript>
+<script id="presenter" defer src="runtime/presenter-f8253a8ad0b4.js" onload="if(!document.getElementById('stage').hasAttribute('data-ready'))document.getElementById('load-error').hidden=false" onerror="document.getElementById('load-error').hidden=false"></script>
 </body>
 </html>

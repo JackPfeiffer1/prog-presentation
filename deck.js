@@ -1,9 +1,12 @@
-import {slides, scene, catScene, installStudies, setCreditBeat} from './visuals.js?v=projection-2';
+import {slides, scene, catScene, openingLine, installStudies, setCreditBeat} from './visuals.js';
 import {focusConnections} from './network-focus.js';
 import {installFullscreen} from './fullscreen.js';
 import {mountSiteFraming} from './site-framing.js';
 import {mountBuilderMotion} from './node-motion.js';
 import {makePiano} from './piano.js';
+import {mountLaptopPortal} from './laptop-portal.js';
+import {createClosingScene} from './closing-scene.js';
+import {prepareRehearsal} from './rehearsal.js';
 
 const stage = document.querySelector('#stage');
 const menu = document.querySelector('#index');
@@ -16,7 +19,10 @@ const photoCredits = {
   3: ['Blake Patterson & Skinny Mike · CC BY 2.0','site/transformers.html#photo-sources'],
 };
 let slide=-1, beat=0, view, surface, frame, world, portal, framing, stopStudy=()=>{}, stopFocus=()=>{}, stopBuilderMotion=()=>{};
+let phoneTransition=null;
 const piano=makePiano();
+const closing=createClosingScene();
+const prepareNext=prepareRehearsal(closing);
 const unlock=piano.unlock;
 function animate(el,keys,duration=650){
   if(reduced.matches||!el)return;
@@ -24,13 +30,22 @@ function animate(el,keys,duration=650){
 }
 function setPosition(i,b){
   slide=i;beat=b;view.dataset.slide=slides[i][0];view.dataset.beat=b;
-  history.replaceState(null,'','#/'+slides[i][0]+(b?'/'+b:''));
+  const hash='#/'+slides[i][0]+(b?'/'+b:'');
+  if(location.hash!==hash){
+    try{history.replaceState(null,'',hash)}catch{/* Browser history can be rate-limited during fast rehearsals. */}
+  }
   document.querySelector('#announce').textContent=slides[i][1]+', cue '+(b+1);
+  prepareNext(i);
 }
 function paintExhibit(){
   const persistent=surface.querySelector('.credit-change');
   if(slide===8&&beat>0&&persistent){setCreditBeat(persistent,beat);return}
-  stopStudy();surface.innerHTML=scene(slide,beat);
+  stopStudy();
+  const opening=slide===0&&beat<2&&surface.querySelector('.cat-copy');
+  if(opening){
+    opening.innerHTML=openingLine(beat);
+    for(const animation of surface.querySelector('.photo-wall').getAnimations())animation.currentTime=0;
+  }else surface.innerHTML=scene(slide,beat);
   const credits=surface.querySelector('.credit-change');
   if(credits)setCreditBeat(credits,beat);
   stopStudy=installStudies(surface,forward);
@@ -42,23 +57,39 @@ function paintExhibit(){
 }
 function mountEnd(){
   surface.innerHTML='<div class="ending"><div class="world"></div><div class="cat-scene">'+catScene+'<div class="cat-copy"><h1>git push<br>origin <span class="insertion"></span></h1></div></div></div>';
-  const owner=view,node=surface.querySelector('.world');
-  import('./keyboard-world.js?v=cat-2').then(({mountKeyboard})=>{
-    if(view!==owner)return;
-    world=mountKeyboard(node); world.setBeat(beat);
-  }).catch(()=>{if(owner===view){node.classList.add('flat-keys');node.textContent=beat===3?'production':'main'}});
+  world=closing.attach(surface.querySelector('.world'),()=>beat);
 }
 function endCue(){
   surface.querySelector('.ending').classList.toggle('dived',beat>0);world?.setBeat(beat);
-  const flat=surface.querySelector('.flat-keys');if(flat)flat.textContent=['','git','main','production'][beat];
 }
 function nearestFrameDoc(){try{return frame?.contentDocument}catch{return null}}
 const neuralStates=[[1,1,1],[1,2,1],[1,2,1],[4,4,1],[4,4,1],[4,3,1],[8,8,8]];
 const cueNotes=['','','for each node → connect to the next layer','','4 × 4 = 16','',''];
-function siteCue({native=false}={}){
+function setPhoneLayout(el, mobile, transition){
+  const apply=()=>el.classList.toggle('mobile',mobile);
+  if(!transition||reduced.matches||!document.startViewTransition){apply();return}
+  const root=document.documentElement;
+  root.classList.add('changing-phone');
+  el.querySelector('.site-viewport').style.viewTransitionName='phone';
+  const active=document.startViewTransition(()=>{if(el.isConnected&&slide===1)el.classList.toggle('mobile',beat===1)});
+  phoneTransition=active;
+  const finish=()=>{
+    if(phoneTransition!==active)return;
+    phoneTransition=null;root.classList.remove('changing-phone');
+    el.querySelector('.site-viewport').style.removeProperty('view-transition-name');
+    if(el.isConnected&&slide===1)el.classList.toggle('mobile',beat===1);
+  };
+  active.ready.catch(()=>{});
+  active.updateCallbackDone.catch(()=>{});
+  active.finished.then(finish,finish);
+}
+function siteCue({native=false,transition=false}={}){
   const el=surface.querySelector('.frame-scene');
-  el.classList.toggle('mobile',slide===1&&beat===1);
-  if(slide===1&&beat===1)portal?.finish();
+  if(slide===1){
+    if(beat===1)portal?.finish();
+    if(transition)phoneTransition?.skipTransition();
+    if(el.classList.contains('mobile')!==(beat===1))setPhoneLayout(el,beat===1,transition);
+  }
   stopFocus();stopFocus=()=>{};
   const note=surface.querySelector('.demo-note');
   note.textContent=slide===4?cueNotes[beat]:'';
@@ -101,15 +132,11 @@ function onFrameLoad(f){
     const idx=siteFiles.indexOf(url.pathname.split('/').pop().replace('.html',''));
     if(idx!==-1&&idx+1!==slide){e.preventDefault();go(idx+1,0)}
   });
-  const apply=()=>{if(frame===f)siteCue({instant:true})};
-  apply();doc.fonts?.ready.then(apply);
+  siteCue();
   if(slide===1&&beat===0){
-    import('./laptop-portal.js').then(({mountLaptopPortal})=>{
-      if(frame!==f||slide!==1||beat!==0)return;
-      const stageEl=surface.querySelector('.frame-scene');
-      portal=mountLaptopPortal(stageEl,stageEl.querySelector('.site-viewport'));
-      portal.play();
-    });
+    const stageEl=surface.querySelector('.frame-scene');
+    portal=mountLaptopPortal(stageEl,stageEl.querySelector('.site-viewport'));
+    portal.play();
   }
 }
 function mountSite(){
@@ -121,20 +148,29 @@ function mountSite(){
 function go(i,b=0,options={}){
   if(i<0||i>=slides.length)return;
   b=Math.max(0,Math.min(b,slides[i][2]));
+  if(i===13&&i===slide&&options.restart){
+    setPosition(i,0);endCue();piano.hush();return;
+  }
   if(i===slide&&!options.restart){
     if(b===beat)return;
     setPosition(i,b);
-    if(frame)siteCue(options);else if(i===13)endCue();else paintExhibit();
+    if(frame)siteCue({...options,transition:true});else if(i===13)endCue();else paintExhibit();
     if(options.silent)piano.hush();else piano.cue(i,b);
     return;
   }
   const old=view,oldWorld=world,oldIndex=slide;
+  phoneTransition?.skipTransition();
   stopBuilderMotion();stopBuilderMotion=()=>{};
-  framing?.dispose();framing=null;
+  framing?.dispose({discard:true});framing=null;
   portal?.dispose();portal=null;stopFocus();stopFocus=()=>{};
   stopStudy();stopStudy=()=>{};world=null;frame=null;
-  view=document.createElement('section');view.className='slide';view.setAttribute('aria-label',slides[i][1]);
-  surface=document.createElement('div');surface.className='surface';view.append(surface);stage.append(view);setPosition(i,b);
+  const opening= !old ? stage.querySelector(':scope > .slide[data-slide="prediction"]') : null;
+  const hydrate=opening&&i===0&&b===0;
+  view=opening||document.createElement('section');view.className='slide';view.setAttribute('aria-label',slides[i][1]);
+  surface=opening?.firstElementChild||document.createElement('div');
+  if(!opening){surface.className='surface';view.append(surface);stage.append(view)}
+  setPosition(i,b);
+  if(hydrate)return;
   if(i>=1&&i<=5){mountSite();siteCue(options)}
   else if(i===13){mountEnd();endCue()}
   else paintExhibit();
@@ -189,4 +225,7 @@ document.querySelector('#sound').onclick=toggleSound;
 menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close()}});
 syncMute();
 function fromHash(){const [id,n]=location.hash.replace(/^#\/?/,'').split('/');let i=slides.findIndex(s=>s[0]===id);if(i<0)i=0;go(i,Number.isInteger(Number(n))?Number(n):0,{silent:true})}
-fromHash();stage.focus({preventScroll:true});window.addEventListener('hashchange',fromHash);
+fromHash();
+window.addEventListener('hashchange',fromHash);
+stage.setAttribute('data-ready','');
+stage.focus({preventScroll:true});

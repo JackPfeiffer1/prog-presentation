@@ -9,9 +9,13 @@ export const slides = [
   ['merge', 'The folder rename', 3], ['limits', 'What happens at the limit?', 2],
   ['next-term', 'Next semester', 1], ['keyboard', 'The last prediction', 3],
 ];
-const photo = '<div class="photo-wall"></div>';
-const credit = '<a class="credit" href="https://commons.wikimedia.org/wiki/File:Cat_on_laptop_-_Just_Browsing.jpg" target="_blank" rel="noreferrer">Wilson Afonso · CC BY 2.0</a>';
+const photo = document.querySelector('#stage .photo-wall').outerHTML;
+const credit = document.querySelector('#stage .credit').outerHTML;
 export const catScene = photo + credit;
+const firstLine = document.querySelector('#stage .cat-copy').innerHTML;
+export function openingLine(beat) {
+  return beat===0 ? firstLine : '<h1 class="answer-word"><em>on</em><span class="insertion"></span></h1><p class="object-caption">my keyboard</p>';
+}
 const title = (text) => '<h1 class="headline">'+text+'</h1>';
 const label = (text) => '<span class="mono label">'+text+'</span>';
 const wrap = (left, right, tone='paper') => '<div class="exhibit '+tone+'"><div class="ex-copy">'+left+'</div><div class="object">'+right+'</div></div>';
@@ -31,7 +35,7 @@ export function setCreditBeat(element,beat){
 const screen = (src,alt) => '<img class="wire" src="assets/plans/'+src+'.svg" alt="'+alt+'">';
 export function scene(i,b) {
   if (i===0) {
-    if (b<2) return '<div class="cat-scene">'+catScene+'<div class="cat-copy">'+(b===0?'<h1>The cat<br><em>sat<span class="dots">…</span></em></h1>':'<h1 class="answer-word"><em>on</em><span class="insertion"></span></h1><p class="object-caption">my keyboard</p>')+'</div></div>';
+    if (b<2) return '<div class="cat-scene">'+catScene+'<div class="cat-copy">'+openingLine(b)+'</div></div>';
     if (b===2) return wrap(title('Your turn,<br><em>autocorrect.</em>'),'<div class="phone"><div class="earpiece"></div><div class="phone-screen"><p>Meet me after<span class="text-caret"></span></p><div class="suggestions"><span>the</span><strong>class</strong><span>lunch</span></div><div class="keymat">'+['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].map(r=>'<div>'+[...r].map(k=>'<i>'+k+'</i>').join('')+'</div>').join('')+'</div></div></div>','ice');
     return '<div class="math-scene"><div class="math-paper"><span class="math-title">Backpropagation</span><div>∂ℒ / ∂w = ∂ℒ / ∂ŷ · ∂ŷ / ∂z · ∂z / ∂w</div><div>σ(z) = 1 / (1 + e<sup>−z</sup>)</div><div>θ ← θ − η ∇<sub>θ</sub> ℒ</div></div><span class="math-close">×</span></div>';
   }
@@ -70,8 +74,17 @@ export function scene(i,b) {
 export function installStudies(el, beatNext){
   const clean=[];
   function bindCanvas(canvas,paint) {
-    if(!canvas)return; const draw=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const r=Math.min(devicePixelRatio,2);canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);const ctx=canvas.getContext('2d');ctx.scale(r,r);paint(ctx,w,h)};
-    const ro=new ResizeObserver(draw);ro.observe(canvas);clean.push(()=>ro.disconnect());draw();return draw;
+    if(!canvas)return;
+    const ctx=canvas.getContext('2d');let frame=0;
+    const draw=()=>{
+      frame=0;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+      const r=Math.min(devicePixelRatio,2);
+      if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r)}
+      ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);paint(ctx,w,h);
+    };
+    const queue=()=>{if(!frame)frame=requestAnimationFrame(draw)};
+    const ro=new ResizeObserver(queue);ro.observe(canvas);
+    clean.push(()=>{ro.disconnect();cancelAnimationFrame(frame)});draw();return queue;
   }
   const split=el.querySelector('.node-study');
   if(split)clean.push(mountSplitStudy(split));

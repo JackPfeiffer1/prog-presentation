@@ -13,7 +13,11 @@ export function mountSiteFraming(frame, slideIndex) {
   style.href = new URL('site/static/styles/projector.css', import.meta.url).href;
   root.dataset.projector = page;
 
-  const observer = new ResizeObserver(() => refreshCanvases());
+  let redraw = 0;
+  function scheduleDraw() {
+    if (!redraw && active) redraw = requestAnimationFrame(() => { redraw = 0; refreshCanvases(); });
+  }
+  const observer = new ResizeObserver(scheduleDraw);
   const canvases = [...doc.querySelectorAll('canvas')];
   const paint = [win.drawInput, win.drawEmbedding, win.drawAttention, win.drawFeedForward, win.drawPrediction];
   const sizes = new WeakMap();
@@ -21,7 +25,12 @@ export function mountSiteFraming(frame, slideIndex) {
   function refreshCanvases() {
     if (!active) return;
     if (page === 'builder') {
-      win.drawNetwork?.();
+      const canvas = canvases[0];
+      const key = canvas && canvas.clientWidth + '/' + canvas.clientHeight;
+      if (canvas && key !== sizes.get(canvas)) {
+        sizes.set(canvas,key);
+        win.drawNetwork?.();
+      }
       return;
     }
     if (page !== 'walkthrough') return;
@@ -53,16 +62,18 @@ export function mountSiteFraming(frame, slideIndex) {
   function setBeat(beat) {
     root.dataset.focus = String(beat);
     if (win.scrollX || win.scrollY) win.scrollTo({top:0,left:0,behavior:'instant'});
-    refreshCanvases();
+    scheduleDraw();
   }
-  style.addEventListener('load', refreshCanvases, {once:true});
+  style.addEventListener('load', scheduleDraw, {once:true});
   doc.head.append(style);
   setBeat(0);
   return {
     setBeat,
-    dispose() {
+    dispose({discard=false} = {}) {
       active=false;
       observer.disconnect();
+      cancelAnimationFrame(redraw);
+      if (discard) return;
       style.remove();
       delete root.dataset.projector;
       delete root.dataset.focus;

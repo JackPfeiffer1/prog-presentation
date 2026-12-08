@@ -4,18 +4,18 @@ export function focusConnections(frame, host, note){
   if(!source)return ()=>{};
   const layer=document.createElement('canvas');
   layer.className='connection-focus';layer.setAttribute('aria-hidden','true');host.append(layer);
-  let raf=0;const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:820;
+  let raf=0,w=0,h=0,dpr=1;const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:820;
   function place(){
     const canvasBox=source.getBoundingClientRect(),frameBox=frame.getBoundingClientRect(),hostBox=host.getBoundingClientRect();
     const sx=frameBox.width/frame.clientWidth,sy=frameBox.height/frame.clientHeight;
     const x=frameBox.x-hostBox.x+canvasBox.x*sx,y=frameBox.y-hostBox.y+canvasBox.y*sy;
+    w=source.clientWidth;h=source.clientHeight;dpr=Math.min(window.devicePixelRatio||1,2);
+    if(layer.width!==Math.round(w*dpr)||layer.height!==Math.round(h*dpr)){layer.width=Math.round(w*dpr);layer.height=Math.round(h*dpr)}
     Object.assign(layer.style,{left:x+'px',top:y+'px',width:canvasBox.width*sx+'px',height:canvasBox.height*sy+'px'});
     Object.assign(note.style,{left:(x+canvasBox.width*sx/3)+'px',top:(y+canvasBox.height*sy*.07)+'px',bottom:'auto'});
   }
   function draw(now){
-    place();const w=source.clientWidth,h=source.clientHeight;
-    const dpr=Math.min(window.devicePixelRatio||1,2);
-    if(layer.width!==Math.round(w*dpr)||layer.height!==Math.round(h*dpr)){layer.width=Math.round(w*dpr);layer.height=Math.round(h*dpr)}
+    raf=0;
     const ctx=layer.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     ctx.lineWidth=2.35;ctx.strokeStyle='#2e6086';ctx.lineCap='round';
     const progress=Math.min(1,(now-start)/duration);
@@ -28,6 +28,8 @@ export function focusConnections(frame, host, note){
     }
     if(progress<1)raf=requestAnimationFrame(draw);
   }
-  const win=frame.contentWindow;win.addEventListener('scroll',place,{passive:true});const resize=new ResizeObserver(()=>draw(performance.now()));resize.observe(source);draw(start);
-  return ()=>{cancelAnimationFrame(raf);win.removeEventListener('scroll',place);resize.disconnect();layer.remove();note.style.removeProperty('left');note.style.removeProperty('top');note.style.removeProperty('bottom')};
+  function reposition(){place();if(!raf)raf=requestAnimationFrame(draw)}
+  const win=frame.contentWindow;win.addEventListener('scroll',reposition,{passive:true});
+  const resize=new ResizeObserver(reposition);resize.observe(source);reposition();
+  return ()=>{cancelAnimationFrame(raf);win.removeEventListener('scroll',reposition);resize.disconnect();layer.remove();note.style.removeProperty('left');note.style.removeProperty('top');note.style.removeProperty('bottom')};
 }

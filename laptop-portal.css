@@ -15,7 +15,7 @@
   content: '';
   position:absolute;
   inset:0;
-  background-image:var(--lp-weave);
+  background-image:url('site/static/assets/laptop-weave.png');
   background-size:120px 120px;
   mix-blend-mode:soft-light;
   opacity:.7;
@@ -27,6 +27,7 @@
   left: 0;
   transform-origin: 0 0;
   backface-visibility: hidden;
+  will-change: transform;
 }
 .lp-active > .site-viewport {
   position: absolute;

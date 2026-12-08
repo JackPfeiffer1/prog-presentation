@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('inter.ttf') format('truetype');
+  src: url('inter.woff2') format('woff2');
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('jetbrains-mono.ttf') format('truetype');
+  src: url('jetbrains-mono.woff2') format('woff2');
 }
 
 @font-face {
@@ -19,5 +19,5 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('space-grotesk.ttf') format('truetype');
+  src: url('space-grotesk.woff2') format('woff2');
 }

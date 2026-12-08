@@ -1,6 +1,7 @@
 {
   "model": {
     "file": "tuxedo.glb",
+    "derivedAssets": ["../keyboard/guard-coat.gz", "../keyboard/paw-motion.gz", "entrance.mp4"],
     "title": "Tuxedo Cat",
     "creator": "vinish.dev",
     "source": "https://vinish.dev/free-3d-models/cats",

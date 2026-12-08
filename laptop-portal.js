@@ -75,40 +75,36 @@ function addKeyboard(deck) {
   element('lp-thumb',deck);
 }
 
-let weaveImage;
-function deskWeave() {
-  if (weaveImage) return weaveImage;
-  const tile = document.createElement('canvas');
-  const size = 160;
-  tile.width = tile.height = size;
-  const ctx = tile.getContext('2d');
-  const pixels = ctx.createImageData(size, size);
-  let state = 18531;
-  for (let y=0;y<size;y++) {
-    for (let x=0;x<size;x++) {
-      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
-      const value = 117 + (state / 4294967296 - .5) * 28 +
-        (x%4===0 ? 8 : 0) - (y%4===1 ? 9 : 0);
-      const i = 4*(y*size+x);
-      pixels.data[i] = pixels.data[i+1] = pixels.data[i+2] = value;
-      pixels.data[i+3] = 255;
-    }
-  }
-  ctx.putImageData(pixels,0,0);
-  weaveImage = 'url(' + tile.toDataURL() + ')';
-  return weaveImage;
+const cameraTarget = [-.35, 3.36, -1.12];
+const approachDirection = norm([-.37, .56, .91]);
+const finalRange = 10.8;
+const finalEye = add(screenCenter,scale(lidNormal,finalRange));
+const holdMs = 790;
+const travelMs = 2150;
+const cameraSamples = 32;
+
+function cameraAt(t, width, height, initialEye) {
+  // Smootherstep leaves the wide shot and reaches the screen at zero velocity.
+  const p = t*t*t*(t*(6*t-15)+10);
+  const eye = lerp(initialEye,finalEye,p);
+  const target = lerp(cameraTarget,screenCenter,p);
+  const forward = norm(sub(target,eye));
+  const right = norm(cross(forward,[0,1,0]));
+  return {eye, forward, right, up:cross(right,forward), cx:width/2, cy:height/2,
+    fx:mix(height*1.53,width*finalRange/DISPLAY_WIDTH,p),
+    fy:mix(height*1.53,height*finalRange/DISPLAY_HEIGHT,p)};
 }
 
 export function mountLaptopPortal(sceneElement, viewportElement) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let raf = 0;
   let world;
   let observer;
-  let started = 0;
-  let running = false;
-  let cachedTime = 0;
+  let startTime;
+  let width;
+  let height;
+  let flights = [];
   const meshes = [];
-  const restStyle = viewportElement.getAttribute('style');
+
   function layer(className, origin, u, v, w, h, textureW, textureH) {
     const node = element('lp-plane '+className, world);
     node.style.width = textureW+'px';
@@ -119,7 +115,6 @@ export function mountLaptopPortal(sceneElement, viewportElement) {
 
   function build() {
     world = element('lp-world');
-    world.style.setProperty('--lp-weave',deskWeave());
     world.setAttribute('aria-hidden','true');
     sceneElement.insertBefore(world, viewportElement);
     sceneElement.classList.add('lp-active');
@@ -134,63 +129,70 @@ export function mountLaptopPortal(sceneElement, viewportElement) {
     const hairline = element('lp-hairline',lid); hairline.setAttribute('aria-hidden','true');
   }
 
-  function draw(elapsed) {
-    const w = sceneElement.clientWidth, h = sceneElement.clientHeight;
-    if (!w || !h) return;
-    const t = Math.max(0, Math.min(1,(elapsed-790)/2150));
-    // Smootherstep makes both the initial hold and full-frame landing stationary.
-    const progress = t*t*t*(t*(6*t-15)+10);
-    const yRatio = h/w;
-    const initialLook = [-.35, 3.36, -1.12];
-    const initialDirection = norm([-0.37,.56,.91]);
-    const focal = h*1.53;
-    const range = Math.max(29.4,34.5*yRatio);
-    const initialEye = add(initialLook,scale(initialDirection,range));
-    const finalRange = 10.8;
-    const finalEye = add(screenCenter,scale(lidNormal,finalRange));
-    const eye = lerp(initialEye,finalEye,progress);
-    const look = lerp(initialLook,screenCenter,progress);
-    const forward = norm(sub(look,eye)), right = norm(cross(forward,[0,1,0])), up = cross(right,forward);
-    const camera = {eye, forward, right, up, cx:w*.5, cy:h*.5,
-      fx:mix(focal,w*finalRange/DISPLAY_WIDTH,progress),
-      fy:mix(focal,h*finalRange/DISPLAY_HEIGHT,progress)};
-    for (const mesh of meshes) {
-      mesh.node.style.transform = projectPlane(mesh.origin,mesh.du,mesh.dv,camera);
+  function cancelFlights() {
+    for (const flight of flights) {
+      flight.onfinish = null;
+      flight.cancel();
     }
-    // Keep the CSS page at its native width, including inside the miniature.
-    // Its available height tracks the physical screen as the camera squares up.
-    const vh = w*DISPLAY_HEIGHT/DISPLAY_WIDTH * camera.fy/camera.fx;
-    viewportElement.style.height = vh+'px';
-    viewportElement.style.transform = projectPlane(lidPoint(-DISPLAY_WIDTH/2,DISPLAY_HEIGHT+.38,.055),
-      scale(xAxis,DISPLAY_WIDTH/w),scale(downLid,DISPLAY_HEIGHT/vh),camera);
-    cachedTime = elapsed;
+    flights = [];
   }
 
-  function animate(now) {
-    if (!running) return;
-    const elapsed = now-started;
-    draw(Math.min(elapsed,2940));
-    if (elapsed>=2940) finish(); else raf=requestAnimationFrame(animate);
+  function fitCamera(w, h) {
+    if (!w || !h || (w === width && h === height)) return;
+    width = w;
+    height = h;
+    cancelFlights();
+    const initialEye = add(cameraTarget,scale(approachDirection,Math.max(29.4,34.5*h/w)));
+    const surfaces = [...meshes, {
+      node:viewportElement,
+      origin:lidPoint(-DISPLAY_WIDTH/2,DISPLAY_HEIGHT+.38,.055),
+      du:scale(xAxis,DISPLAY_WIDTH/w),
+      dv:scale(downLid,DISPLAY_HEIGHT/h),
+    }];
+    const tracks = surfaces.map(() => []);
+    for (let i=0;i<=cameraSamples;i++) {
+      const t = i/cameraSamples;
+      const camera = cameraAt(t,w,h,initialEye);
+      surfaces.forEach((face, j) => {
+        tracks[j].push({offset:t, transform:projectPlane(face.origin,face.du,face.dv,camera)});
+      });
+    }
+    // Each textured face is batched into one compositor animation. The iframe
+    // keeps its final layout throughout the flight, and is never moved in the DOM.
+    const timing = {delay:holdMs,duration:travelMs,fill:'both',easing:'linear'};
+    flights = surfaces.map((face,j) => {
+      const flight = face.node.animate(tracks[j],timing);
+      flight.startTime = startTime;
+      return flight;
+    });
+    flights[flights.length-1].onfinish = finish;
   }
 
   function finish() {
     if (!world) return;
-    running=false; cancelAnimationFrame(raf); observer?.disconnect();
-    world.remove();world=undefined;meshes.length=0;
+    observer?.disconnect();
+    cancelFlights();
+    world.remove();
+    world = undefined;
+    meshes.length = 0;
+    width = height = undefined;
     sceneElement.classList.add('lp-reset');
     sceneElement.classList.remove('lp-active');
-    if (restStyle===null) viewportElement.removeAttribute('style');
-    else viewportElement.setAttribute('style',restStyle);
-    // Commit the untransformed box before restoring the deck's mobile transitions.
+    // Preserve the ordinary mobile-width transition when it is the next cue.
     viewportElement.getBoundingClientRect();
     sceneElement.classList.remove('lp-reset');
   }
+
   function play() {
     finish();
     if (reduced.matches || !sceneElement.isConnected) return;
-    build(); draw(0); running=true; started=performance.now();
-    observer=new ResizeObserver(()=>{if(running)draw(cachedTime);});observer.observe(sceneElement);
-    raf=requestAnimationFrame(animate);
+    build();
+    startTime = document.timeline.currentTime;
+    fitCamera(sceneElement.clientWidth,sceneElement.clientHeight);
+    observer = new ResizeObserver(([entry]) => {
+      if (world) fitCamera(entry.contentRect.width,entry.contentRect.height);
+    });
+    observer.observe(sceneElement);
   }
   return {play,finish,dispose:finish};
 }

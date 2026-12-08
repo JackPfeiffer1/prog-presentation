@@ -1,13 +1,17 @@
 {
   "photography": {
     "file": "cat-at-keyboard.jpg",
+    "responsiveFiles": [
+      "cat-at-keyboard-960.avif", "cat-at-keyboard-1600.avif", "cat-at-keyboard-2400.avif",
+      "cat-at-keyboard-960.webp", "cat-at-keyboard-1600.webp", "cat-at-keyboard-2400.webp"
+    ],
     "title": "Just browsing",
     "creator": "Wilson Afonso",
     "source": "https://commons.wikimedia.org/wiki/File:Cat_on_laptop_-_Just_Browsing.jpg",
     "original": "https://www.flickr.com/photos/wafonso/4444143159/",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "changes": "Resized from the Wikimedia Commons version. The presentation frames the photograph to fit the screen."
+    "changes": "Resized from the Wikimedia Commons version and encoded as JPEG, AVIF and WebP. The presentation frames the photograph to fit the screen."
   },
   "audio": {
     "title": "Salamander Grand Piano V3",
