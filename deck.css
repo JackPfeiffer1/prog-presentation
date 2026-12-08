@@ -50,7 +50,11 @@ a{color:inherit}.mono,.label,.file-label,.credit,.sources,.menu-foot,kbd{font-fa
 .frame-credit{position:absolute;bottom:6px;right:7px;max-width:40vw;text-align:right;font:10px Plex;color:var(--ink);background:#e0e1dded;padding:3px 5px;text-decoration:none}
 .site-viewport .frame-credit{z-index:2}
 .proto-nav{background:var(--ink);color:var(--paper);padding:6% 5%;display:flex;align-items:center;justify-content:space-between;gap:10px}.proto-nav b{font-size:clamp(12px,1.45vw,30px)}.proto-nav p{font:clamp(8px,1vw,20px) Plex}.nav-expansion{background:var(--white);display:flex;flex-direction:column;align-items:flex-start;gap:3vh;padding:5%;border-top:3px solid var(--blue);font-size:clamp(18px,2.1vw,42px)}.nav-expansion span{text-decoration:underline;text-underline-offset:.24em}
-.node-study,.hit-study{height:min(48vh,40vw);position:relative}.illustrated-net,[data-hit]{width:100%;height:100%;display:block}.node-study{border-bottom:2px solid var(--steel)}
+.node-study,.hit-study{height:min(48vh,40vw);position:relative}
+.node-study{width:100%;min-width:0;border-bottom:2px solid var(--steel)}
+/* Keep the display rectangle independent of the canvas's high-density bitmap. */
+.node-study canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+[data-hit]{width:100%;height:100%;display:block}
 .sentence-study{border-top:3px solid var(--steel);padding:3vh 0}.word-swap{font:clamp(30px,4.9vw,98px) Instrument}.word-swap em{color:var(--steel)}.old-input{margin-top:2vh;text-decoration:line-through;color:#53606c;font-family:Plex}
 .plan-scene{display:block}.plan-copy{position:absolute;left:6.8%;top:35%;z-index:3}.plan-copy .headline{font-size:clamp(45px,6.5vw,134px)}.plan-sheet{position:absolute;background:#fff;overflow:hidden;box-shadow:1.2vw 2.4vw 4vw #0d1b2a23}.plan-sheet.desktop{left:40%;top:10%;width:43%;height:82%;transform:rotate(-4deg)}.plan-sheet.mobile{width:16%;height:64%;right:5%;top:27%;transform:rotate(5deg)}.wire{width:100%;height:auto;display:block}
 .code-sheet{padding:3vh 0}.file-label{display:block;opacity:.75;padding-bottom:1.2em;margin-bottom:1.3em;border-bottom:1px solid currentColor}.code-sheet pre{font:clamp(13px,1.75vw,33px)/1.8 Plex;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.syntax,.code-mark{font-weight:400;color:var(--steel);background:#b5c8cd80}.ink .syntax,.ink .code-mark{color:#dfe8fc;background:#415a7780}.removed{text-decoration:underline wavy #97746a;text-underline-offset:.25em}

@@ -74,11 +74,26 @@ function animate(canvas,counts,column,duration,study,onFinish){
 }
 export function mountSplitStudy(container){
   const canvas=container.querySelector('canvas');
-  let cancel=()=>{};
-  const replay=()=>{cancel();cancel=animate(canvas,[1,2,1],1,2050,true)};
-  const resize=new ResizeObserver(replay);resize.observe(canvas);
-  const button=container.querySelector('button');button.onclick=replay;canvas.onclick=replay;
-  return ()=>{cancel();resize.disconnect()};
+  const counts=[1,2,1];
+  const button=container.querySelector('button');
+  let cancel=()=>{},settled=false;
+  function replay(){
+    cancel();
+    settled=false;
+    cancel=animate(canvas,counts,1,2050,true,()=>{settled=true});
+  }
+  const resize=new ResizeObserver(()=>{
+    if(settled)renderSplit(canvas,counts,1,1,true);
+  });
+  resize.observe(container);
+  button.addEventListener('click',replay);
+  canvas.addEventListener('click',replay);
+  replay();
+  return ()=>{
+    cancel();resize.disconnect();
+    button.removeEventListener('click',replay);
+    canvas.removeEventListener('click',replay);
+  };
 }
 export function mountBuilderMotion(frame){
   const doc=frame.contentDocument,win=frame.contentWindow,api=win.presentationDemo;
