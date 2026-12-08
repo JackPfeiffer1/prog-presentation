@@ -1,4 +1,4 @@
-import {slides, scene, catScene, openingLine, installStudies, setCreditBeat} from './visuals.js';
+import {slides, scene, catScene, openingLine, installStudies, setCreditBeat, setFolderBeat} from './visuals.js';
 import {focusConnections} from './network-focus.js';
 import {installFullscreen} from './fullscreen.js';
 import {mountSiteFraming} from './site-framing.js';
@@ -19,7 +19,7 @@ const photoCredits = {
   3: ['Blake Patterson & Skinny Mike · CC BY 2.0','site/transformers.html#photo-sources'],
 };
 let slide=-1, beat=0, view, surface, frame, world, portal, framing, stopStudy=()=>{}, stopFocus=()=>{}, stopBuilderMotion=()=>{};
-let phoneTransition=null;
+let phoneTransition=null, releasePrevious=null;
 const piano=makePiano();
 const closing=createClosingScene();
 const prepareNext=prepareRehearsal(closing);
@@ -40,6 +40,8 @@ function setPosition(i,b){
 function paintExhibit(){
   const persistent=surface.querySelector('.credit-change');
   if(slide===8&&beat>0&&persistent){setCreditBeat(persistent,beat);return}
+  const folder=surface.querySelector('.rename');
+  if(slide===10 && beat<2 && folder){setFolderBeat(folder,beat,!reduced.matches);return}
   stopStudy();
   const opening=slide===0&&beat<2&&surface.querySelector('.cat-copy');
   if(opening){
@@ -48,6 +50,8 @@ function paintExhibit(){
   }else surface.innerHTML=scene(slide,beat);
   const credits=surface.querySelector('.credit-change');
   if(credits)setCreditBeat(credits,beat);
+  const tree=surface.querySelector('.rename');
+  if(tree)setFolderBeat(tree,beat,false);
   stopStudy=installStudies(surface,forward);
   const pieces=surface.querySelectorAll('.ex-copy,.object,.plan-copy,.plan-sheet,.handoff-target,.cat-copy,.math-paper');
   for(const [i,el]of pieces.entries()){
@@ -56,7 +60,7 @@ function paintExhibit(){
   }
 }
 function mountEnd(){
-  surface.innerHTML='<div class="ending"><div class="world"></div><div class="cat-scene">'+catScene+'<div class="cat-copy"><h1>git push<br>origin <span class="insertion"></span></h1></div></div></div>';
+  surface.innerHTML='<div class="ending"><div class="world"></div><div class="cat-scene">'+catScene+'<div class="cat-copy"><h1>The cat sat on my keyboard and pushed straight to <span class="last-blank">_____.</span></h1><p class="git-hint"><span aria-hidden="true">$ </span>git push</p></div></div></div>';
   world=closing.attach(surface.querySelector('.world'),()=>beat);
 }
 function endCue(){
@@ -66,12 +70,22 @@ function nearestFrameDoc(){try{return frame?.contentDocument}catch{return null}}
 const neuralStates=[[1,1,1],[1,2,1],[1,2,1],[4,4,1],[4,4,1],[4,3,1],[8,8,8]];
 const cueNotes=['','','for each node → connect to the next layer','','4 × 4 = 16','',''];
 function setPhoneLayout(el, mobile, transition){
-  const apply=()=>el.classList.toggle('mobile',mobile);
-  if(!transition||reduced.matches||!document.startViewTransition){apply();return}
+  const apply=()=>{el.classList.toggle('mobile',mobile);framing?.setBeat(beat)};
+  if(!transition||reduced.matches){apply();return}
+  if(!document.startViewTransition){
+    const viewport=el.querySelector('.site-viewport');
+    const before=viewport.getBoundingClientRect();
+    apply();
+    const after=viewport.getBoundingClientRect();
+    // Animate the composited phone, leaving the real page at its final layout.
+    const from=Math.min(before.width/after.width,before.height/after.height);
+    animate(viewport,[{transform:'scale('+from+')',opacity:.65},{transform:'none',opacity:1}],520);
+    return;
+  }
   const root=document.documentElement;
   root.classList.add('changing-phone');
   el.querySelector('.site-viewport').style.viewTransitionName='phone';
-  const active=document.startViewTransition(()=>{if(el.isConnected&&slide===1)el.classList.toggle('mobile',beat===1)});
+  const active=document.startViewTransition(()=>{if(el.isConnected&&slide===1&&mobile===(beat===1))apply()});
   phoneTransition=active;
   const finish=()=>{
     if(phoneTransition!==active)return;
@@ -89,6 +103,8 @@ function siteCue({native=false,transition=false}={}){
     if(beat===1)portal?.finish();
     if(transition)phoneTransition?.skipTransition();
     if(el.classList.contains('mobile')!==(beat===1))setPhoneLayout(el,beat===1,transition);
+    else framing?.setBeat(beat);
+    return;
   }
   stopFocus();stopFocus=()=>{};
   const note=surface.querySelector('.demo-note');
@@ -116,7 +132,7 @@ function nativeChange(e){
   else if(beat===4&&(a<4||h<4||o<1))go(4,5,{native:true});
   else if(beat===5&&a===8&&h===8&&o===8)go(4,6,{native:true});
 }
-function onFrameLoad(f){
+async function onFrameLoad(f){
   if(frame!==f)return;
   const doc=nearestFrameDoc();if(!doc)return;
   bindFullscreen(f.contentWindow);
@@ -133,16 +149,23 @@ function onFrameLoad(f){
     if(idx!==-1&&idx+1!==slide){e.preventDefault();go(idx+1,0)}
   });
   siteCue();
-  if(slide===1&&beat===0){
-    const stageEl=surface.querySelector('.frame-scene');
-    portal=mountLaptopPortal(stageEl,stageEl.querySelector('.site-viewport'));
-    portal.play();
+  if(slide===1){
+    await doc.fonts.ready;
+    if(frame!==f || f.contentDocument!==doc)return;
+    framing.setBeat(beat);
+    if(beat===0)portal?.play();
+    releasePrevious?.(true);
   }
 }
 function mountSite(){
   const media=photoCredits[slide];
-  surface.innerHTML='<div class="frame-scene site-'+slide+'"><span class="mobile-caption" aria-hidden="true">Mobile.</span><div class="site-viewport"><iframe allow="fullscreen" allowfullscreen title="'+slides[slide][1]+' — original website"></iframe></div><div class="demo-note"></div>'+(media?'<a class="frame-credit" href="'+media[1]+'" target="_blank" rel="noreferrer">'+media[0]+'</a>':'')+'</div>';
+  const viewport='<div class="site-viewport"><iframe scrolling="no" allow="fullscreen" allowfullscreen title="'+slides[slide][1]+' — original website"></iframe></div>';
+  surface.innerHTML='<div class="frame-scene site-'+slide+'"><span class="mobile-caption" aria-hidden="true">Mobile.</span>'+(slide===1?'<div class="lp-rig">'+viewport+'</div>':viewport)+'<div class="demo-note"></div>'+(media?'<a class="frame-credit" href="'+media[1]+'" target="_blank" rel="noreferrer">'+media[0]+'</a>':'')+'</div>';
   frame=surface.querySelector('iframe');const f=frame;
+  if(slide===1&&beat===0){
+    portal=mountLaptopPortal(surface.querySelector('.frame-scene'),f.parentElement);
+    portal.prepare();
+  }
   f.addEventListener('load',()=>onFrameLoad(f));f.src='site/'+siteFiles[slide-1]+'.html';
 }
 function go(i,b=0,options={}){
@@ -158,6 +181,7 @@ function go(i,b=0,options={}){
     if(options.silent)piano.hush();else piano.cue(i,b);
     return;
   }
+  releasePrevious?.(false);
   const old=view,oldWorld=world,oldIndex=slide;
   phoneTransition?.skipTransition();
   stopBuilderMotion();stopBuilderMotion=()=>{};
@@ -178,7 +202,16 @@ function go(i,b=0,options={}){
     old.inert=true;old.setAttribute('aria-hidden','true');
     const cleanup=()=>{old.remove();oldWorld?.dispose()};
     if(reduced.matches||options.restart){cleanup()}
-    else {
+    else if(i===1 && b===0){
+      // Hold the previous cue through loading, then uncover the stationary wide shot.
+      old.style.zIndex='1';
+      old.style.pointerEvents='none';
+      releasePrevious=fade=>{
+        releasePrevious=null;
+        const motion=fade && animate(old,[{opacity:1},{opacity:0}],260);
+        if(motion)motion.finished.then(cleanup,cleanup);else cleanup();
+      };
+    }else {
       let keyframes;const backwards=i<oldIndex;
       if(i===1||i===4)keyframes=[{clipPath:'inset(11% 16% round 12px)',transform:'scale(.87)',opacity:.14},{clipPath:'inset(0% 0% round 0px)',transform:'scale(1)',opacity:1}];
       else if(i===2||i===5)keyframes=[{clipPath:'inset(0 0 0 100%)',transform:'translateX(2%)'},{clipPath:'inset(0 0 0 0%)',transform:'none'}];

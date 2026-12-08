@@ -45,7 +45,7 @@ export function scene(i,b) {
     return wrap(title('Change the input.'),'<div class="sentence-study">'+label('INPUT')+'<div class="word-swap">The <em>train</em> left<span class="text-caret"></span></div><div class="old-input">The cat sat</div></div>');
   }
   if(i===7){
-    if(b<2) return '<div class="plan-scene"><div class="plan-copy">'+label(b?'AMIR / TRANSFORMERS':'JACK / NEURAL NETWORKS')+title(b?'Second sketch.':'Draw it<br><em>first.</em>')+'</div><div class="plan-sheet desktop">'+screen(b?'transformer-desktop':'neural-desktop','Original desktop Excalidraw plan')+'</div><div class="plan-sheet mobile">'+screen(b?'transformer-mobile':'neural-mobile','Original mobile Excalidraw plan')+'</div></div>';
+    if(b<2) return '<div class="plan-scene"><div class="plan-copy">'+label(b?'AMIR / TRANSFORMERS':'JACK / NEURAL NETWORKS')+title(b?'Transformers page sketch':'Draw it<br><em>first.</em>')+'</div><div class="plan-art"><div class="plan-sheet desktop">'+screen(b?'transformer-desktop':'neural-desktop','Original desktop Excalidraw plan')+'</div><div class="plan-sheet mobile">'+screen(b?'transformer-mobile':'neural-mobile','Original mobile Excalidraw plan')+'</div></div></div>';
     return wrap(title('One template.'),graphic('layout.html',tagged('&lt;header&gt;')+' … &lt;/header&gt;\n\n<span class="code-mark">{% block main %}</span>\n{% endblock %}\n\n'+tagged('&lt;footer&gt;')+' … &lt;/footer&gt;'),'ink');
   }
   if(i===8){
@@ -59,7 +59,7 @@ export function scene(i,b) {
     return '<div class="palette-scene">'+swatches.map(([hex,name],i)=>'<div style="--paint:'+hex+';--order:'+i+'"><span>'+ (b===1?name:hex)+'</span><small>'+(b===1?hex:['Header','Section rules','Borders','Background'][i])+'</small></div>').join('')+'</div>';
   }
   if(i===10){
-    if(b<2) return wrap(title(b?'Keep both changes.':'A folder rename'),'<div class="rename"><span class="file-label">static /</span><div class="'+(b?'struck':'')+'">JS<span>/</span></div><div class="file-track '+(b?'moved':'')+'">transformer-visualizer.js</div><div class="newdir">scripts<span>/</span></div></div>',b?'paper':'ink');
+    if(b<2) return wrap(title(b?'Keep both changes.':'A folder rename'),'<div class="rename"><span class="file-label">static /</span><div class="folder old-folder"><div class="folder-name">JS<span>/</span></div><div class="file-slot"><div class="file-track">transformer-visualizer.js</div></div></div><div class="folder"><div class="folder-name">scripts<span>/</span></div><div class="file-slot"></div></div></div>',b?'paper':'ink');
     if(b===2) return wrap(title('“Accept mine.”'),'<div class="dead-demo">'+label('MISSING SCRIPT')+'<div class="dead-stages">'+['Input','Embedding','Self-attention','Feed-forward','Prediction'].map((name,i)=>'<button type="button" data-dead><small>0'+(i+1)+'</small>'+name+'</button>').join('')+'</div><p class="click-counter">0 clicks</p></div>');
     return wrap(title('Hit test'),'<div class="hit-study"><canvas data-hit aria-label="Interactive distance-to-centre test"></canvas><span class="hit-reading">distance ≤ radius</span></div>','ice');
   }
@@ -69,6 +69,25 @@ export function scene(i,b) {
   }
   if(i===12) return '<div class="handoff"><div>'+label('NEXT SEMESTER')+title(b?'Try to<br><em>break it.</em>':'Build together.')+'</div><div class="handoff-target"><button type="button" class="build-target" data-prototype>'+ (b?'Try it':'Prototype')+'</button><i class="editor-name jack">Jack</i><i class="editor-name amir">Amir</i></div></div>';
   return '';
+}
+// Reserve a row under each directory. The filename always ends in normal flow
+// beneath its actual folder, even if the viewport changes during the move.
+export function setFolderBeat(tree, beat, animate) {
+  const slots=tree.querySelectorAll('.file-slot');
+  const file=tree.querySelector('.file-track');
+  const exhibit=tree.closest('.exhibit');
+  tree.classList.toggle('renamed',beat===1);
+  exhibit.classList.toggle('paper',beat===1);
+  exhibit.classList.toggle('ink',beat===0);
+  exhibit.querySelector('.headline').textContent=beat?'Keep both changes.':'A folder rename';
+  if(file.parentNode===slots[beat])return;
+  const start=file.getBoundingClientRect().top;
+  for(const motion of file.getAnimations())motion.cancel();
+  slots[beat].append(file);
+  if(animate)file.animate(
+    [{transform:'translateY('+(start-file.getBoundingClientRect().top)+'px)'},{transform:'none'}],
+    {duration:680,easing:'cubic-bezier(.35,0,.2,1)'}
+  );
 }
 // Diagrams model the actual adjacency and click-distance rules from the project.
 export function installStudies(el, beatNext){

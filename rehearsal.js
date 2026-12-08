@@ -12,7 +12,7 @@ export function prepareRehearsal(closing) {
   }
   const nextPages = ['index','neural','transformers','neural-visualizer','transformer-visualizer'];
   const upcoming = [
-    ['vendor/new.min.css','styles/common.css','vendor/fonts/fonts.css','styles/projector.css','vendor/fonts/space-grotesk.woff2','assets/laptop-weave.png'],
+    ['vendor/new.min.css','styles/common.css','vendor/fonts/fonts.css','vendor/fonts/space-grotesk.woff2','assets/laptop-weave.png'],
     ['styles/neural.css','assets/neural-network.svg'],
     ['assets/Steve_Jobs_presents_iPhone.jpg','assets/Motorola_Q_1.jpg'],
     ['scripts/neural-visualizer.js','scripts/presentation-demo.js'],

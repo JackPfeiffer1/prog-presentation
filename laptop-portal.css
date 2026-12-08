@@ -27,9 +27,12 @@
   left: 0;
   transform-origin: 0 0;
   backface-visibility: hidden;
-  will-change: transform;
 }
-.lp-active > .site-viewport {
+.lp-rig {position:absolute;inset:0;}
+.lp-active .lp-rig {
+  transform-origin:0 0;transform-style:preserve-3d;will-change:transform;
+}
+.lp-active .lp-rig > .site-viewport {
   position: absolute;
   top: 0;
   left: 0;
@@ -37,14 +40,17 @@
   bottom: auto;
   margin: 0;
   width: 100%;
+  transform:translateZ(0);
   transform-origin: 0 0;
   border-radius: 0;
   box-shadow: none;
   transition: none;
   will-change: transform;
-  z-index: 1;
+  z-index:auto;
 }
-.lp-reset > .site-viewport {transition:none!important;}
+.lp-active.lp-awaiting .site-viewport {visibility:hidden}
+.lp-plane {pointer-events:none}
+.lp-reset .site-viewport {transition:none!important;}
 .lp-shadow {
   border-radius: 66px;
   background: #0b1d27a8;

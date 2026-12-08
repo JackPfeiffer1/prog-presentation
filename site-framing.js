@@ -1,91 +1,72 @@
-const pages = ['','home','neural','transformers','builder','walkthrough'];
+// Measure the authored page, then scale its entire browser viewport together.
+// Content, typography, breakpoints and pointer coordinates belong to the website.
+const targets = [
+  [],
+  ['main article:last-child', 'main article:nth-child(2) h2'],
+  ['main > section:last-child ol', '.network-link'],
+  ['main > section:nth-child(3)', 'main > figure:first-of-type'],
+  ['.network-buttons'],
+  ['main > div > section:not([hidden])'],
+];
 
-/* The projector borrows the real page's elements and event handlers. The
-   presentation stylesheet is attached only to the iframe's current document. */
-export function mountSiteFraming(frame, slideIndex) {
+export function mountSiteFraming(frame, slide) {
   const doc = frame.contentDocument;
   const win = frame.contentWindow;
-  const page = pages[slideIndex];
-  if (!page || !doc?.body || !win) return {setBeat(){}, dispose(){}};
-  const root = doc.documentElement;
-  const style = doc.createElement('link');
-  style.rel = 'stylesheet';
-  style.href = new URL('site/static/styles/projector.css', import.meta.url).href;
-  root.dataset.projector = page;
-
-  let redraw = 0;
-  function scheduleDraw() {
-    if (!redraw && active) redraw = requestAnimationFrame(() => { redraw = 0; refreshCanvases(); });
-  }
-  const observer = new ResizeObserver(scheduleDraw);
-  const canvases = [...doc.querySelectorAll('canvas')];
-  const paint = [win.drawInput, win.drawEmbedding, win.drawAttention, win.drawFeedForward, win.drawPrediction];
-  const sizes = new WeakMap();
+  const viewport = frame.parentElement;
+  const scene = viewport.closest('.frame-scene');
+  let beat = 0;
+  let queued = 0;
   let active = true;
-  function refreshCanvases() {
-    if (!active) return;
-    if (page === 'builder') {
-      const canvas = canvases[0];
-      const key = canvas && canvas.clientWidth + '/' + canvas.clientHeight;
-      if (canvas && key !== sizes.get(canvas)) {
-        sizes.set(canvas,key);
-        win.drawNetwork?.();
-      }
-      return;
+
+  function fit() {
+    if (!active || !viewport.clientWidth || !viewport.clientHeight) return;
+    const phone = slide === 1 && scene.classList.contains('mobile');
+    const width = viewport.clientWidth;
+    const height = viewport.clientHeight;
+    // Above 814px the native desktop content reaches its authored 750px maximum.
+    // A consistent phone width always selects the website's own mobile breakpoint.
+    const phoneWidth = 430;
+    if (phone || frame.clientWidth < 814) {
+      frame.style.width = (phone ? phoneWidth : Math.max(814, width)) + 'px';
     }
-    if (page !== 'walkthrough') return;
-    canvases.forEach((canvas, i) => {
-      const width = canvas.clientWidth;
-      if (!width || !paint[i]) return;
-      const key = Math.round(width * Math.min(win.devicePixelRatio || 1, 3));
-      if (sizes.get(canvas) === key) return;
-      sizes.set(canvas, key);
-      // Render the authored 200 × 100 scene at projector density with the same
-      // original draw function and coordinate system.
-      canvas.width = key;
-      canvas.height = Math.round(key / 2);
-      const ctx = canvas.getContext('2d');
-      ctx.scale(canvas.width / 200, canvas.height / 100);
-      ctx.font = '12px Arial';
-      const logicalContext = new Proxy(ctx, {
-        get(target, name) {
-          if (name === 'canvas') return {width:200,height:100};
-          const value = Reflect.get(target,name,target);
-          return typeof value === 'function' ? value.bind(target) : value;
-        },
-        set(target,name,value) { return Reflect.set(target,name,value,target); },
-      });
-      paint[i](logicalContext);
-    });
+    const selectors = targets[slide];
+    const target = doc.querySelector(selectors[beat] || selectors[0]);
+    if (!target) return;
+    const margin = slide === 4 ? 54 : 14;
+    const bottom = Math.ceil(target.getBoundingClientRect().bottom + win.scrollY);
+    let zoom;
+    if (phone) {
+      // Size the handset around the original stacked topic links.
+      const desired = Math.min(scene.clientWidth * .65, 390,
+        (scene.clientHeight * .89 - 5) * phoneWidth / (bottom + 10));
+      scene.style.setProperty('--phone-width', desired.toFixed(2) + 'px');
+      zoom = viewport.clientWidth / phoneWidth;
+    } else {
+      zoom = Math.min(1, width / 814, (height - Math.min(margin,height*.09)) / Math.max(1,bottom));
+    }
+    if (zoom <= 0) return;
+    frame.style.width = (phone ? phoneWidth : Math.ceil(width / zoom)) + 'px';
+    frame.style.height = Math.ceil(height / zoom) + 'px';
+    frame.style.transform = 'scale(' + zoom + ')';
   }
-  for (const canvas of canvases) observer.observe(canvas);
-  function setBeat(beat) {
-    root.dataset.focus = String(beat);
-    if (win.scrollX || win.scrollY) win.scrollTo({top:0,left:0,behavior:'instant'});
-    scheduleDraw();
+
+  function queue() {
+    if (active && !queued) queued = requestAnimationFrame(() => {queued = 0;fit()});
   }
-  style.addEventListener('load', scheduleDraw, {once:true});
-  doc.head.append(style);
-  setBeat(0);
-  return {
-    setBeat,
-    dispose({discard=false} = {}) {
-      active=false;
-      observer.disconnect();
-      cancelAnimationFrame(redraw);
-      if (discard) return;
-      style.remove();
-      delete root.dataset.projector;
-      delete root.dataset.focus;
-      if (page === 'builder') win.drawNetwork?.();
-      if (page === 'walkthrough') {
-        canvases.forEach((canvas,i) => {
-          canvas.width=200;canvas.height=100;
-          const ctx=canvas.getContext('2d');
-          ctx.font='12px Arial';
-          paint[i]?.(ctx);
-        });
-      }
-    },
-  };
+  function setBeat(next) {
+    beat = next;
+    if (win.scrollY || win.scrollX) win.scrollTo(0,0);
+    fit();
+  }
+  const observer = new ResizeObserver(queue);
+  observer.observe(viewport);
+  observer.observe(doc.body);
+  for (const img of doc.images) img.addEventListener('load',queue);
+  doc.fonts.ready.then(queue);
+  return {setBeat, dispose(){
+    active=false;
+    cancelAnimationFrame(queued);
+    observer.disconnect();
+    for (const img of doc.images) img.removeEventListener('load',queue);
+  }};
 }

@@ -7,8 +7,9 @@ export function focusConnections(frame, host, note){
   let raf=0,w=0,h=0,dpr=1;const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:820;
   function place(){
     const canvasBox=source.getBoundingClientRect(),frameBox=frame.getBoundingClientRect(),hostBox=host.getBoundingClientRect();
-    const sx=frameBox.width/frame.clientWidth,sy=frameBox.height/frame.clientHeight;
-    const x=frameBox.x-hostBox.x+canvasBox.x*sx,y=frameBox.y-hostBox.y+canvasBox.y*sy;
+    const hostScaleX=hostBox.width/host.clientWidth,hostScaleY=hostBox.height/host.clientHeight;
+    const sx=frameBox.width/(frame.clientWidth*hostScaleX),sy=frameBox.height/(frame.clientHeight*hostScaleY);
+    const x=(frameBox.x-hostBox.x)/hostScaleX+canvasBox.x*sx,y=(frameBox.y-hostBox.y)/hostScaleY+canvasBox.y*sy;
     w=source.clientWidth;h=source.clientHeight;dpr=Math.min(window.devicePixelRatio||1,2);
     if(layer.width!==Math.round(w*dpr)||layer.height!==Math.round(h*dpr)){layer.width=Math.round(w*dpr);layer.height=Math.round(h*dpr)}
     Object.assign(layer.style,{left:x+'px',top:y+'px',width:canvasBox.width*sx+'px',height:canvasBox.height*sy+'px'});
@@ -30,6 +31,6 @@ export function focusConnections(frame, host, note){
   }
   function reposition(){place();if(!raf)raf=requestAnimationFrame(draw)}
   const win=frame.contentWindow;win.addEventListener('scroll',reposition,{passive:true});
-  const resize=new ResizeObserver(reposition);resize.observe(source);reposition();
+  const resize=new ResizeObserver(reposition);resize.observe(source);resize.observe(frame);resize.observe(host);reposition();
   return ()=>{cancelAnimationFrame(raf);win.removeEventListener('scroll',reposition);resize.disconnect();layer.remove();note.style.removeProperty('left');note.style.removeProperty('top');note.style.removeProperty('bottom')};
 }

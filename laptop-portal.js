@@ -1,5 +1,5 @@
-/* The desk, chassis and the unchanged live iframe share one perspective camera.
-   Each flat surface is projected from its real origin and in-plane axes. */
+/* One physical assembly, one camera. The unchanged live iframe is the screen
+   plane, so native browser painting, input and font rendering stay available. */
 const DISPLAY_WIDTH = 13.4;
 const DISPLAY_HEIGHT = 8.375;
 const tilt = 13 * Math.PI / 180;
@@ -24,16 +24,33 @@ function lidPoint(x, height, front = 0) {
   return add(add(add(hinge, [x,0,0]), scale(upLid, height)), scale(lidNormal, front));
 }
 
-function projectPlane(origin, du, dv, camera) {
-  const relative = sub(origin, camera.eye);
-  const div = dot(relative, camera.forward);
-  function column(v) {
-    const depth = dot(v, camera.forward);
-    return [(camera.cx*depth + camera.fx*dot(v,camera.right))/div,
-      (camera.cy*depth - camera.fy*dot(v,camera.up))/div, 0, depth/div];
+const screenOrigin = lidPoint(-DISPLAY_WIDTH/2, DISPLAY_HEIGHT+.38, .055);
+const matrix = columns => 'matrix3d(' + columns.flat().map(n=>Number(n.toFixed(10))).join(',') + ')';
+
+// Map a face from local texture pixels into the rig, whose resting screen is
+// exactly the untransformed iframe rectangle (including on a 4:3 projector).
+function modelMatrix(face, w, h) {
+  const sx = w/DISPLAY_WIDTH, sy = h/DISPLAY_HEIGHT;
+  const inRig = v => [v[0]*sx, dot(v,downLid)*sy, dot(v,lidNormal)*sx];
+  const u = inRig(face.du), v = inRig(face.dv);
+  const normal = norm(cross(u,v));
+  return matrix([[...u,0],[...v,0],[...normal,0],[...inRig(sub(face.origin,screenOrigin)),1]]);
+}
+
+function cameraMatrix(camera, w, h) {
+  const sx=w/DISPLAY_WIDTH;
+  const origin = sub(screenOrigin,camera.eye);
+  const reference = dot(origin,camera.forward);
+  const centerDepth = dot(sub(screenCenter,camera.eye),camera.forward);
+  function column(v, vertex=false) {
+    const depth = dot(v,camera.forward);
+    return [(camera.cx*depth+camera.fx*dot(v,camera.right))/reference,
+      (camera.cy*depth-camera.fy*dot(v,camera.up))/reference,
+      sx*((vertex?centerDepth:0)-depth),
+      depth/reference];
   }
-  const m = [...column(du), ...column(dv), 0,0,1,0, ...column(relative)];
-  return 'matrix3d(' + m.map(n => Number(n.toFixed(9))).join(',') + ')';
+  return matrix([column(scale(xAxis,1/sx)),column(scale(downLid,DISPLAY_HEIGHT/h)),
+    column(scale(lidNormal,1/sx)),column(origin,true)]);
 }
 
 const keyboardRows = [
@@ -97,102 +114,91 @@ function cameraAt(t, width, height, initialEye) {
 
 export function mountLaptopPortal(sceneElement, viewportElement) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let world;
-  let observer;
-  let startTime;
-  let width;
-  let height;
-  let flights = [];
+  // This ancestor is created with the iframe by mountSite. Nothing ever reparents
+  // an iframe holding a loaded document.
+  const rig = viewportElement.parentElement;
   const meshes = [];
+  let world, observer, flight, tracks;
+  let width=0, height=0, startTime, playing=false;
 
   function layer(className, origin, u, v, w, h, textureW, textureH) {
-    const node = element('lp-plane '+className, world);
+    const node = element('lp-plane '+className,rig);
     node.style.width = textureW+'px';
     node.style.height = textureH+'px';
-    meshes.push({node, origin, du:scale(u,w/textureW), dv:scale(v,h/textureH)});
+    meshes.push({node,origin,du:scale(u,w/textureW),dv:scale(v,h/textureH)});
     return node;
   }
 
   function build() {
-    world = element('lp-world');
+    world=element('lp-world');
     world.setAttribute('aria-hidden','true');
-    sceneElement.insertBefore(world, viewportElement);
-    sceneElement.classList.add('lp-active');
-    layer('lp-shadow', [-7.30,-.027,-4.36], xAxis,zAxis,14.77,9.8,1477,980);
-    layer('lp-side-left', [-7.03,.36,-4.42], zAxis,down,9.55,.26,955,26);
-    layer('lp-side-right', [7.03,.36,-4.42], zAxis,down,9.55,.26,955,26);
-    layer('lp-front', [-7.03,.36,5.13], xAxis,down,14.06,.26,1406,26);
-    const base = layer('lp-base',[-7.05,.38,-4.44],xAxis,zAxis,14.10,9.60,1410,960);
+    sceneElement.insertBefore(world,rig);
+    layer('lp-shadow',[-7.30,-.027,-4.36],xAxis,zAxis,14.77,9.8,1477,980);
+    layer('lp-side-left',[-7.03,.36,-4.42],zAxis,down,9.55,.26,955,26);
+    layer('lp-side-right',[7.03,.36,-4.42],zAxis,down,9.55,.26,955,26);
+    layer('lp-front',[-7.03,.36,5.13],xAxis,down,14.06,.26,1406,26);
+    const base=layer('lp-base',[-7.05,.38,-4.44],xAxis,zAxis,14.10,9.60,1410,960);
     addKeyboard(base);
-    const lid = layer('lp-lid',lidPoint(-7.02,DISPLAY_HEIGHT+.71),xAxis,downLid,14.04,DISPLAY_HEIGHT+.71,1404,909);
+    const lid=layer('lp-lid',lidPoint(-7.02,DISPLAY_HEIGHT+.71),xAxis,downLid,14.04,DISPLAY_HEIGHT+.71,1404,909);
     element('lp-lens',lid);
-    const hairline = element('lp-hairline',lid); hairline.setAttribute('aria-hidden','true');
+    element('lp-hairline',lid);
+    for (const {node} of meshes) node.setAttribute('aria-hidden','true');
   }
-
-  function cancelFlights() {
-    for (const flight of flights) {
-      flight.onfinish = null;
-      flight.cancel();
-    }
-    flights = [];
+  function cancelFlight() {
+    if (!flight) return;
+    flight.onfinish=null;
+    flight.cancel();
+    flight=undefined;
   }
-
-  function fitCamera(w, h) {
-    if (!w || !h || (w === width && h === height)) return;
-    width = w;
-    height = h;
-    cancelFlights();
-    const initialEye = add(cameraTarget,scale(approachDirection,Math.max(29.4,34.5*h/w)));
-    const surfaces = [...meshes, {
-      node:viewportElement,
-      origin:lidPoint(-DISPLAY_WIDTH/2,DISPLAY_HEIGHT+.38,.055),
-      du:scale(xAxis,DISPLAY_WIDTH/w),
-      dv:scale(downLid,DISPLAY_HEIGHT/h),
-    }];
-    const tracks = surfaces.map(() => []);
+  function animateRig() {
+    cancelFlight();
+    flight=rig.animate(tracks,{delay:holdMs,duration:travelMs,fill:'both',easing:'linear'});
+    if (startTime!==null) flight.startTime=startTime;
+    flight.onfinish=finish;
+  }
+  function fit(w,h) {
+    if (!world||!w||!h||(w===width&&h===height)) return;
+    width=w; height=h;
+    for (const face of meshes) face.node.style.transform=modelMatrix(face,w,h);
+    const initialEye=add(cameraTarget,scale(approachDirection,Math.max(29.4,34.5*h/w)));
+    tracks=[];
     for (let i=0;i<=cameraSamples;i++) {
-      const t = i/cameraSamples;
-      const camera = cameraAt(t,w,h,initialEye);
-      surfaces.forEach((face, j) => {
-        tracks[j].push({offset:t, transform:projectPlane(face.origin,face.du,face.dv,camera)});
-      });
+      const t=i/cameraSamples;
+      tracks.push({offset:t,transform:cameraMatrix(cameraAt(t,w,h,initialEye),w,h)});
     }
-    // Each textured face is batched into one compositor animation. The iframe
-    // keeps its final layout throughout the flight, and is never moved in the DOM.
-    const timing = {delay:holdMs,duration:travelMs,fill:'both',easing:'linear'};
-    flights = surfaces.map((face,j) => {
-      const flight = face.node.animate(tracks[j],timing);
-      flight.startTime = startTime;
-      return flight;
-    });
-    flights[flights.length-1].onfinish = finish;
+    rig.style.transform=tracks[0].transform;
+    if (playing) animateRig();
   }
-
+  function prepare() {
+    if (world||reduced.matches||!sceneElement.isConnected||!rig.classList.contains('lp-rig')) return;
+    build();
+    sceneElement.classList.add('lp-active','lp-awaiting');
+    fit(sceneElement.clientWidth,sceneElement.clientHeight);
+    observer=new ResizeObserver(([entry])=>fit(entry.contentRect.width,entry.contentRect.height));
+    observer.observe(sceneElement);
+  }
   function finish() {
     if (!world) return;
+    cancelFlight();
     observer?.disconnect();
-    cancelFlights();
-    world.remove();
-    world = undefined;
-    meshes.length = 0;
-    width = height = undefined;
+    world.remove(); world=undefined;
+    for (const face of meshes) face.node.remove();
+    meshes.length=0;
+    rig.style.removeProperty('transform');
+    width=height=0; playing=false;
     sceneElement.classList.add('lp-reset');
-    sceneElement.classList.remove('lp-active');
-    // Preserve the ordinary mobile-width transition when it is the next cue.
+    sceneElement.classList.remove('lp-active','lp-awaiting');
     viewportElement.getBoundingClientRect();
     sceneElement.classList.remove('lp-reset');
   }
-
   function play() {
-    finish();
-    if (reduced.matches || !sceneElement.isConnected) return;
-    build();
-    startTime = document.timeline.currentTime;
-    fitCamera(sceneElement.clientWidth,sceneElement.clientHeight);
-    observer = new ResizeObserver(([entry]) => {
-      if (world) fitCamera(entry.contentRect.width,entry.contentRect.height);
-    });
-    observer.observe(sceneElement);
+    if (playing) return;
+    prepare();
+    if (!world) return;
+    sceneElement.classList.remove('lp-awaiting');
+    startTime=document.timeline.currentTime;
+    playing=true;
+    animateRig();
   }
-  return {play,finish,dispose:finish};
+  return {prepare,play,finish,dispose:finish};
 }
