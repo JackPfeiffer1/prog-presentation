@@ -1,0 +1,314 @@
+@import url('../vendor/fonts/fonts.css');
+
+:root {
+    --navy: #0D1B2A;
+    --cream: #E0E1DD;
+    --border: #778DA9;
+    --border-top: #415A77;
+}
+
+h1, h2, h3{
+    border:none;
+    color: black;
+}
+
+h1, header p{
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.75em;
+}
+
+h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size:1.5em;
+}
+
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    height:65px;
+    background-color: var(--navy);
+}
+
+header *{
+    display:flex;
+    align-items:center;
+    height:100%;
+    margin:0;
+    padding:0;
+    color: var(--cream);
+}
+
+nav ul{
+    display:flex;
+    flex-direction:row;
+    gap:20px;
+    list-style-type:"";
+}
+
+header img {
+    width:60px;
+}
+
+nav a{
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1em;
+    font-weight: 500;
+    text-decoration:none;
+    color:inherit;
+}
+
+/* I know this is wierd to have footer a randomly next to the nav stuff, but was
+needed to pass the CSS linter, it wants footer a to be before nav a:hover */
+footer a{
+    color: var(--cream);
+}
+
+a:hover{
+    color: var(--border-top);
+}
+
+nav a:hover, footer a:hover {
+    color: var(--border);
+}
+
+nav a:hover,
+nav a[aria-current="page"]{
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+}
+
+body {
+    font-family: Inter, sans-serif;
+    font-size: 1em;
+    background-color: var(--cream);
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 4rem); /* needed to get footer to work
+    style correcly staying at the bottom of the page. 4rem is footer height.
+    Ref: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length */
+}
+
+body > main {
+    flex: 1;
+}
+
+section{
+    border: 3px solid var(--border);
+    border-top: 8px solid var(--border-top);
+    background-color: white;
+    padding:10px;
+}
+
+section ul {
+    list-style-type: "->"
+}
+
+main div{
+    display:flex;
+    gap:15px;
+    height:275px;
+}
+
+footer form{
+    background-color: var(--navy);
+    color: var(--cream);
+    padding:10px;
+}
+
+fieldset{
+    border: 3px var(--cream) solid;
+    min-width: 0;
+}
+
+legend{
+    font-size: 1.35rem;
+}
+
+input, textarea{
+    background: var(--cream);
+    color: var(--navy);
+    max-width: 100%;
+}
+
+main button{
+    background-color: var(--navy);
+    color: var(--cream);
+    border: 1px solid var(--border);
+    padding: 5px;
+}
+
+footer button{
+    background-color: var(--cream);
+    color: var(--navy);
+    border: 1px solid var(--border);
+    padding: 5px;
+    margin: 10px 0 0;
+}
+
+button:hover{
+    background-color: var(--border-top);
+    color: var(--cream);
+}
+
+#comments-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#greeting-div{
+    display:flex;
+    gap: 5px;
+}
+
+.split{
+    display: flex;
+    height: auto;
+}
+
+.split > section {
+    flex: 2;
+}
+
+figure{
+    border: 3px solid var(--border);
+    border-top: 10px solid #415A77;
+    background-color: white;
+    flex: 1;
+    padding: 10px;
+}
+
+figure img{
+    width: 100%;
+}
+
+figcaption{
+    padding: 8px;
+    font-size: 0.7em;
+    border: solid black 1px
+}
+
+article{
+    border: 3px solid var(--border);
+    border-top: 10px solid var(--border-top);
+    height:100%;
+    flex: 1;
+    position:relative;
+    background-color: white;
+}
+
+article > *{
+    padding: 10px;
+}
+
+article p{
+    padding: 15px 10px 30px 5px;
+}
+
+.readmore{
+    position:absolute;
+    bottom:10px;
+}
+
+.token-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.token-list li {
+    padding: 4px 8px;
+    background-color: lightgray;
+    color: black;
+}
+
+footer {
+    margin:30px calc(50% + 0px - 50vw);
+    margin-bottom: -2rem;
+    padding:20px calc(50vw - 50%);
+    background-color: var(--navy);
+    color: var(--cream);
+
+}
+
+footer h2{
+    color: var(--cream);
+    padding: 12px;
+}
+
+footer ul{
+    list-style-type:"- ";
+}
+
+@media (width <= 600px) {
+    header {
+        flex-wrap: wrap;
+        height: auto;
+        justify-content: center;
+        align-items:center
+    }
+
+    header h1 {
+        font-size: 1.4em;
+    }
+
+    header nav {
+        justify-content: center;
+        padding-top: 0.75em;
+    }
+
+    main > img {
+        content: url("../assets/ml-banner-mobile.jpg");
+    }
+
+    #comments-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main div, #greeting-div {
+        flex-direction: column;
+        height: auto;
+    }
+
+    article {
+        padding-bottom: 2.5em;
+    }
+}
+
+@media print {
+    body, header, section, article, footer, .token-list li {
+        background-color: white;
+        color: black;
+    }
+
+    nav, header img, main > img {
+        display: none;
+    }
+
+    header {
+        height: auto;
+    }
+
+    section, article {
+        border: none;
+    }
+
+    footer {
+        margin: 1rem 0 0;
+        padding: 0;
+    }
+
+    a {
+        color: black;
+        text-decoration: underline;
+    }
+
+    figure img {
+        max-width: 100%;
+        height: auto;
+    }
+}

@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="984" viewBox="-2 -2 1004 984" role="img">
+  <title>neural-visualizer — original desktop Excalidraw wireframe</title>
+  <rect stroke="#415A77" stroke-width="1" fill="#E0E1DD" stroke-linejoin="round" stroke-linecap="round" x="0" y="0" width="1000" height="980" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="10" y="22.48">&lt;body&gt;</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" x="80" y="40" width="840" height="90" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="88" y="56.48">&lt;header&gt;</tspan>
+  </text>
+  <rect stroke="#778DA9" stroke-width="1" fill="#1B263B" stroke-linejoin="round" stroke-linecap="round" rx="8" x="100" y="60" width="50" height="50" />
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="middle" xml:space="preserve">
+    <tspan x="125" y="89.52">logo</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="125.48">&lt;img&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="28" text-anchor="start" xml:space="preserve">
+    <tspan x="170" y="90.88">Machine Learning</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="170" y="112.88">&lt;h1&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" xml:space="preserve">
+    <tspan x="550" y="87.36">Home   Neural Networks   Transformers</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="550" y="113.48">&lt;nav&gt; &lt;ul&gt; &lt;li&gt; &lt;a&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" x="70" y="145" width="860" height="620" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="74" y="160.48">&lt;main&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="80" y="170" width="840" height="570" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="80" y="170" width="840" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="88" y="196.48">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="24" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="233.04">Build a Network</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="254.48">&lt;h1&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="281.44">Click the buttons (or press 1 / 2 / 3) to add nodes to each layer.</tspan>
+    <tspan x="100" y="298.94">Connectors update so the network stays fully connected.</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="322.48">&lt;p&gt;</tspan>
+  </text>
+  <rect stroke="#778DA9" stroke-width="1" fill="#E0E1DD" stroke-linejoin="round" stroke-linecap="round" x="120" y="335" width="760" height="280" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="128" y="352.48">&lt;canvas&gt;</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" xml:space="preserve">
+    <tspan x="225" y="377.48">input</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" xml:space="preserve">
+    <tspan x="482.5" y="377.48">hidden</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" xml:space="preserve">
+    <tspan x="737.5" y="377.48">output</tspan>
+  </text>
+  <ellipse stroke="#0D1B2A" stroke-width="1" fill="#778DA9" stroke-linejoin="round" stroke-linecap="round" cx="225" cy="450" rx="25" ry="25" />
+  <ellipse stroke="#0D1B2A" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" cx="480" cy="450" rx="25" ry="25" />
+  <ellipse stroke="#0D1B2A" stroke-width="1" fill="#1B263B" stroke-linejoin="round" stroke-linecap="round" cx="735" cy="450" rx="25" ry="25" />
+  <polyline stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="250,450 455,450" />
+  <polyline stroke="#0D1B2A" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="505,450 710,450" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" xml:space="preserve">
+    <tspan x="500" y="532.48">starts with 3 connected nodes (1 per column)</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" rx="8" x="175" y="635" width="130" height="40" />
+  <text fill="#E0E1DD" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" xml:space="preserve">
+    <tspan x="240" y="657.48">Add input  (1)</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" rx="8" x="430" y="635" width="130" height="40" />
+  <text fill="#E0E1DD" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" xml:space="preserve">
+    <tspan x="495" y="657.48">Add hidden (2)</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" rx="8" x="685" y="635" width="130" height="40" />
+  <text fill="#E0E1DD" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="middle" xml:space="preserve">
+    <tspan x="750" y="657.48">Add output (3)</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="175" y="694.48">&lt;button&gt;   &lt;button&gt;   &lt;button&gt;   (aligned under each column)</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="175" y="717.48">keyboard: 1 = left, 2 = middle, 3 = right</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" x="80" y="790" width="840" height="160" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="88" y="806.48">&lt;footer&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="22" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="841.12">Citations</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="220" y="837.48">&lt;h2&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="873.44">(none for this page yet,</tspan>
+    <tspan x="100" y="890.94">interaction is custom JS)</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" xml:space="preserve">
+    <tspan x="640" y="865.36">accessed from Neural</tspan>
+    <tspan x="640" y="885.36">Networks page button</tspan>
+  </text>
+</svg>

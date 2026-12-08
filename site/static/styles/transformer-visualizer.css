@@ -1,0 +1,142 @@
+main section {
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+main section[hidden] {
+  display: none;
+}
+
+body > main > div {
+  display: block;
+  height: auto;
+}
+
+/* for stage navigation */
+main nav,
+main nav + p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+main nav button {
+  flex: 1;
+
+  /* makes all the buttons have the same height
+     https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/align-self */
+  align-self: stretch;
+  min-width: 0;
+  min-height: 75px;
+  padding: 8px;
+  text-align: left;
+
+  /* if necessary, allows the text to continue to the next line
+     https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/white-space */
+  white-space: normal;
+}
+
+main nav button > * {
+  display: block;
+}
+
+/* [] selects the button whose aria-current attribute is equal to step
+   https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Attribute_selectors */
+main nav button[aria-current="step"] {
+  background-color: var(--border-top);
+  color: white;
+}
+
+main button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* canvas illustrations */
+main canvas {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
+  margin: 15px 0;
+}
+
+/* attention layout */
+main section > div {
+  display: flex;
+  height: auto;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+main section > div > * {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+main section > div > div {
+  display: block;
+  height: auto;
+}
+
+main aside {
+  padding: 15px;
+  background-color: #e9eef3;
+  border: 1px solid var(--border);
+}
+
+main aside strong {
+  font-weight: normal;
+  font-size: 1.6rem;
+  color: var(--border-top);
+}
+
+main table {
+  /* cells in the table share the same border
+     https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/border-collapse */
+  border-collapse: collapse;
+  width: 100%;
+}
+
+main th,
+main td {
+  padding: 8px;
+  font-size: 0.8rem;
+
+  /* centers the text inside the cells
+     https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-align */
+  text-align: center;
+  white-space: nowrap;
+}
+
+main td {
+  border: 1px solid var(--border);
+}
+
+.masked {
+  background-color: var(--cream);
+}
+
+.highlight {
+  background-color: var(--border-top);
+  color: white;
+}
+
+@media (width <= 700px) {
+  main nav,
+  main section > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  main nav > span {
+    align-self: center;
+    transform: rotate(90deg);
+  }
+
+  main section {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <title>Machine Learning — Neural Networks</title>
+  <link rel="stylesheet" href="static/vendor/new.min.css">
+  <link rel="stylesheet" href="static/styles/common.css" type="text/css">
+  <link rel="icon" href="static/assets/logo.svg" type="image/svg+xml">
+  
+<link rel="stylesheet" href="static/styles/neural.css" type="text/css">
+
+  
+  <script src="static/scripts/local-forms.js" defer></script>
+</head>
+    <body>
+        <header>
+            <img src="static/assets/logo.svg" alt="clean graphic of a simple neural network on a navy blue background, 3 input neurons, 2 hidden neurons, and 1 output neuron">
+            <p>Machine Learning</p>
+            <nav>
+                <ul>
+                    <li><a href="index.html" >Home</a></li>
+                    <li><a href="neural.html" aria-current="page">Neural Networks</a></li>
+                    <li><a href="transformers.html" >Transformers</a></li>
+                </ul>
+            </nav>
+        </header>
+            <main>
+            
+<section>
+  <h1>Neural Networks</h1>
+  <p>
+    A <strong>neural network</strong> is a machine learning model that stacks simple
+    "neurons" in layers and learns <em>weights</em> and <em>biases</em> from data to map
+    inputs to outputs. Neural networks power computer vision, speech recognition and
+    chatbots, and they are the building block of deep learning and transformers.
+  </p>
+</section>
+
+<div class="split"> <!-- in a div so we can use grid on the section and figure to have them side by side -->
+  <section>
+    <h2>How do neural networks work?</h2>
+    <p>
+      The idea comes from neurons in the human brain, which communicate through
+      electrical signals. In 1943, Warren McCulloch and Walter Pitts proposed the first
+      mathematical model of a neuron. In 1958, Frank Rosenblatt introduced the
+      <em>perceptron</em>, the ancestor of today's networks. Every network is made of
+      three kinds of layers:
+    </p>
+
+    <ul>
+      <li><strong>Input layer:</strong> holds the raw features, like the words in an email.</li>
+      <li><strong>Hidden layers:</strong> multiply the inputs by weights, add a bias and pass the result to the next layer.</li>
+      <li><strong>Output layer:</strong> applies an activation function such as ReLU or sigmoid to produce the final prediction.</li>
+    </ul>
+  </section>
+
+  <figure>
+    <img src="static/assets/neural-network.svg" alt="Diagram of a neural network with an input layer, a hidden layer, and an output layer connected by weights">
+    <figcaption>
+      An input, hidden and output layer, connected by weights.
+      <a class="network-link" href="neural-visualizer.html">Build a Network</a>
+    </figcaption>
+  </figure>
+</div>
+
+<section>
+  <h2>How does a network learn?</h2>
+  <p>
+    Weights act like dials that control how strongly each input affects the decision,
+    while biases shift the threshold a neuron needs to activate. Training finds the right
+    values using <strong>backpropagation</strong>, repeated in four steps:
+  </p>
+
+  <ol>
+    <li><strong>Forward pass:</strong> inputs flow through the network and produce a prediction.</li>
+    <li><strong>Error calculation:</strong> a loss function measures how far the prediction is from the truth.</li>
+    <li><strong>Backward pass:</strong> the error is sent back through the network to find how much each weight contributed.</li>
+    <li><strong>Weight update:</strong> gradient descent nudges the weights and biases to reduce the error.</li>
+  </ol>
+
+  <p>
+    Repeating this over the whole dataset lets the network generalize to data it has never seen. But too many parameters can cause overfitting, where the model memorizes the training data instead of learning the pattern.
+  </p>
+</section>
+
+            </main>
+        <footer>
+            <h2>Citations</h2>
+            <ul>
+                <li>Logo created by our team</li>
+                
+<li>Text: adapted from Fangfang Lee, <a href="https://www.ibm.com/think/topics/neural-networks">What is a neural network?</a>, IBM Think, 6 October 2021</li>
+<li>Image: <a href="https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg">Glosser.ca / Colored neural network</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>, via Wikimedia Commons</li>
+
+            </ul>
+            
+<form method="post" action="thanks.html">
+  <fieldset>
+    <legend> Guestbook - Enter your information here </legend>
+    <div> <!-- divs used to make the form look nicer, having questions being on different lines rather than inline -->
+      <label for="nickname">Nickname: </label>
+      <input type="text" id="nickname" name="nickname" placeholder="Jeffery Smith" required>
+    </div>
+    <div>
+      <label for="country">Country: </label>
+      <input type="text" id="country" name="country" placeholder="Canada" required>
+    </div>
+    <div id="greeting-div"> <!-- id used because this specific input and text area are not aligned, needs to be flexed -->
+      <label for="greeting">Greeting: </label>
+      <textarea id="greeting" name="greeting" rows="1" cols="50" placeholder="Greetings!" minlength="5" required></textarea>
+    </div>
+    <button type="submit">Sign</button>
+  </fieldset>
+</form>
+
+        </footer>
+    </body>
+</html>

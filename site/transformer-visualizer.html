@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <title>Transformer Visualizer</title>
+  <link rel="stylesheet" href="static/vendor/new.min.css">
+  <link rel="stylesheet" href="static/styles/common.css" type="text/css">
+  <link rel="icon" href="static/assets/logo.svg" type="image/svg+xml">
+  
+<link rel="stylesheet" href="static/styles/transformer-visualizer.css">
+
+  
+<script src="static/scripts/transformer-visualizer.js" defer></script>
+
+  <script src="static/scripts/presentation-demo.js" defer></script>
+</head>
+    <body>
+        <header>
+            <img src="static/assets/logo.svg" alt="clean graphic of a simple neural network on a navy blue background, 3 input neurons, 2 hidden neurons, and 1 output neuron">
+            <p>Machine Learning</p>
+            <nav>
+                <ul>
+                    <li><a href="index.html" >Home</a></li>
+                    <li><a href="neural.html" >Neural Networks</a></li>
+                    <li><a href="transformers.html" >Transformers</a></li>
+                </ul>
+            </nav>
+        </header>
+            <main>
+            
+<section>
+  <h1>Transformer Visualizer</h1>
+  <p>Follow the sentence "The cat sat" through the transformer, one step at a time.</p>
+  <a href="transformers.html">← Back to Transformers</a>
+
+  <h2>Model walkthrough</h2>
+  <p>Select a stage below or use the left and right arrow keys.</p>
+
+  <!-- We use aria-label for accessibility purposes to describe the purpose of the element for screen readers.
+       https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label -->
+  <nav aria-label="Transformer stages">
+    
+      <button type="button">
+        <!-- The small tag is used to differentiate the stage number and description from the stage name.
+             https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small -->
+        <small>01</small>
+        <!-- We use a span so we can style the stage name separately from stage number and stage description -->
+        <span>Input</span>
+        <small>The · cat · sat</small>
+      </button>
+
+      
+        <!-- We use a span so we can style the arrow separately and hide just the arrow
+             from screen readers by using the attribute aria-hidden -->
+        <span aria-hidden="true">→</span>
+      
+    
+      <button type="button">
+        <!-- The small tag is used to differentiate the stage number and description from the stage name.
+             https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small -->
+        <small>02</small>
+        <!-- We use a span so we can style the stage name separately from stage number and stage description -->
+        <span>Embedding</span>
+        <small>Tokens to vectors</small>
+      </button>
+
+      
+        <!-- We use a span so we can style the arrow separately and hide just the arrow
+             from screen readers by using the attribute aria-hidden -->
+        <span aria-hidden="true">→</span>
+      
+    
+      <button type="button">
+        <!-- The small tag is used to differentiate the stage number and description from the stage name.
+             https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small -->
+        <small>03</small>
+        <!-- We use a span so we can style the stage name separately from stage number and stage description -->
+        <span>Self-attention</span>
+        <small>Tokens share context</small>
+      </button>
+
+      
+        <!-- We use a span so we can style the arrow separately and hide just the arrow
+             from screen readers by using the attribute aria-hidden -->
+        <span aria-hidden="true">→</span>
+      
+    
+      <button type="button">
+        <!-- The small tag is used to differentiate the stage number and description from the stage name.
+             https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small -->
+        <small>04</small>
+        <!-- We use a span so we can style the stage name separately from stage number and stage description -->
+        <span>Feed-forward</span>
+        <small>Vectors are refined</small>
+      </button>
+
+      
+        <!-- We use a span so we can style the arrow separately and hide just the arrow
+             from screen readers by using the attribute aria-hidden -->
+        <span aria-hidden="true">→</span>
+      
+    
+      <button type="button">
+        <!-- The small tag is used to differentiate the stage number and description from the stage name.
+             https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/small -->
+        <small>05</small>
+        <!-- We use a span so we can style the stage name separately from stage number and stage description -->
+        <span>Prediction</span>
+        <small>Next token is ranked</small>
+      </button>
+
+      
+    
+  </nav>
+
+  <p>
+    <button type="button">← Previous</button>
+    <button type="button">Next →</button>
+  </p>
+</section>
+
+<!-- The use of the div here bundles the visualization panels separately from the navigation
+     so the layout can be styled separately. -->
+<div>
+  <!-- We use hidden so only the current step is displayed.
+       JS changes which section is hidden when we click on a step. -->
+  <section>
+    <h2>Input</h2>
+    <p>The sentence is divided into tokens. In this example each word is a token.</p>
+    <hr>
+    <canvas role="img" aria-label="The, cat and sat shown as three tokens"></canvas>
+    <p>The cat sat → The, cat, sat</p>
+  </section>
+
+  <section hidden>
+    <h2>Embedding</h2>
+    <p>Each token is represented by a vector.</p>
+    <hr>
+    <canvas role="img" aria-label="Each token connected to its embedding"></canvas>
+    <p>The → [0.1, 0.2]</p>
+    <p>cat → [0.9, 0.1]</p>
+    <p>sat → [0.3, 0.8]</p>
+  </section>
+
+  <section hidden>
+    <h2>Self-attention</h2>
+    <p>How much does each token pay attention to the tokens it can see?</p>
+    <hr>
+
+    <!-- We use this div to lay out the attention table and its explanation next to each other -->
+    <div>
+      <!-- We use this div to keep the heading, description and table together -->
+      <div>
+        <h3>Attention weights</h3>
+        <p>Each row shows what that token attends to.</p>
+
+        <!-- The table is used since it keeps the attention weights aligned with the associated tokens.
+             https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table -->
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">The</th>
+              <th scope="col">cat</th>
+              <th scope="col">sat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">The</th>
+              <td>1.00</td>
+              <td class="masked">-</td>
+              <td class="masked">-</td>
+            </tr>
+            <tr>
+              <th scope="row">cat</th>
+              <td>0.35</td>
+              <td>0.65</td>
+              <td class="masked">-</td>
+            </tr>
+            <tr>
+              <th scope="row">sat</th>
+              <td>0.15</td>
+              <td class="highlight">0.60</td>
+              <td>0.25</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside>
+        <h3>Read the last row</h3>
+        <p>For "sat," the strongest weight in this example is on "cat".</p>
+        <p><strong>0.60</strong></p>
+
+        <!-- We use role="img" and aria-label for accessibility purposes so screen readers
+             are able to identify the canvas as an image and describe its content. -->
+        <canvas role="img" aria-label="Heatmap of the attention weights in the example"></canvas>
+        <p>Dashes represent the future tokens that cannot be seen.</p>
+      </aside>
+    </div>
+
+    <p>Example embedding for "sat": [0.3, 0.8]</p>
+  </section>
+
+  <section hidden>
+    <h2>Feed-forward</h2>
+    <p>Each token's vector goes through the same neural network separately.</p>
+    <hr>
+    <canvas role="img" aria-label="A neural network with two input, three hidden and two output neurons"></canvas>
+    <p>For example, for "sat":</p>
+    <p>[0.63, 0.29] → [0.76, 0.68]</p>
+  </section>
+
+  <section hidden>
+    <h2>Prediction</h2>
+    <p>The final vector of the last token is used to calculate the scores for the possible next tokens.</p>
+    <hr>
+    <canvas role="img" aria-label="Example of probabilities; down 62%, quietly 23%, there 15%"></canvas>
+    <p>[0.76, 0.68] → down</p>
+  </section>
+</div>
+
+            </main>
+        <footer>
+            <h2>Citations</h2>
+            <ul>
+                <li>Logo created by our team</li>
+                
+<li>
+  <a href="https://bbycroft.net/llm">Brendan Bycroft, LLM Visualization</a>
+</li>
+
+            </ul>
+            
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "photography": {
+    "file": "cat-at-keyboard.jpg",
+    "title": "Just browsing",
+    "creator": "Wilson Afonso",
+    "source": "https://commons.wikimedia.org/wiki/File:Cat_on_laptop_-_Just_Browsing.jpg",
+    "original": "https://www.flickr.com/photos/wafonso/4444143159/",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "Resized from the Wikimedia Commons version. The presentation frames the photograph to fit the screen."
+  },
+  "audio": {
+    "title": "Salamander Grand Piano V3",
+    "creator": "Alexander Holm",
+    "source": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+    "distribution": "https://github.com/Tonejs/audio/tree/master/salamander",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "Unmodified MP3 encodings from Tone.js, renamed locally.",
+    "files": {
+      "piano-c4.mp3": "https://tonejs.github.io/audio/salamander/C4.mp3",
+      "piano-a4.mp3": "https://tonejs.github.io/audio/salamander/A4.mp3",
+      "piano-c5.mp3": "https://tonejs.github.io/audio/salamander/C5.mp3"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <title>Machine Learning — Transformers</title>
+  <link rel="stylesheet" href="static/vendor/new.min.css">
+  <link rel="stylesheet" href="static/styles/common.css" type="text/css">
+  <link rel="icon" href="static/assets/logo.svg" type="image/svg+xml">
+  
+  
+  <script src="static/scripts/local-forms.js" defer></script>
+</head>
+    <body>
+        <header>
+            <img src="static/assets/logo.svg" alt="clean graphic of a simple neural network on a navy blue background, 3 input neurons, 2 hidden neurons, and 1 output neuron">
+            <p>Machine Learning</p>
+            <nav>
+                <ul>
+                    <li><a href="index.html" >Home</a></li>
+                    <li><a href="neural.html" >Neural Networks</a></li>
+                    <li><a href="transformers.html" aria-current="page">Transformers</a></li>
+                </ul>
+            </nav>
+        </header>
+            <main>
+            
+<section>
+    <h1>Transformers</h1>
+    <p>Transformers (not Michael Bay's) are the basis of many of the most popular AIs, including OpenAI’s GPT (generative pretrained <em>transformer</em>), Anthropic’s Claude, and Google’s Gemini. Understanding transformers will supply you with a better understanding of machine learning.</p>
+</section>
+<section>
+    <h2>Before Transformers</h2>
+    <p>If I asked you to fill in the blank in the sentence “The solutions of the millennium in the book __ missing,” how would you do it? That is the central problem of language models. You know that the blank is “were,” but how? Hopefully, you inferred the correct answer from the “context.” According to the standard conventions of English, “solutions” is the subject, so the verb should agree with it. But how does ChatGPT know this? How can a machine understand context?</p>
+</section>
+<section>
+    <h3>N-gram models</h3>
+    <p>For instance, put yourself in the shoes of the developers at Apple. Steve Jobs has just unveiled the iPhone, a product that revolutionized the cellphone industry and the tech scene in general. Jobs’s idea was to give developers more design freedom by getting rid of that chunky keyboard. There is one problem for you: typing on a touchscreen is imprecise and leads to errors. How would you solve this problem?</p>
+</section>
+<figure>
+  <img src="static/assets/Steve_Jobs_presents_iPhone.jpg"
+       alt="Steve Jobs presenting the original iPhone at Macworld">
+  <figcaption>Steve Jobs presents the original iPhone</figcaption>
+</figure>
+<figure>
+  <img src="static/assets/Motorola_Q_1.jpg"
+       alt="Motorola Q phone with a physical keyboard">
+  <figcaption>A Motorola Q with a physical keyboard</figcaption>
+</figure>
+<section>
+    <p>Autocorrection. You can match each typed word to a word in the English dictionary. As a matter of fact, that is why you have a  words file on your Linux system. But another way to autocorrect is to count character pairs in English text. For example, here are the character pairs in the sentence “I think therefore I am.”</p>
+</section>
+<section>
+    <table>
+    <caption>Character pairs in the sentence "I think therefore I am" (␣ represents a space) </caption>
+    <thead>
+        <tr>
+        <th scope="col">Character pair</th>
+        <th scope="col">Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td> I␣ </td><td>2</td></tr>
+        <tr><td> ␣t </td><td>2</td></tr>
+        <tr><td> th </td><td>2</td></tr>
+        <tr><td> hi </td><td>1</td></tr>
+        <tr><td> in </td><td>1</td></tr>
+        <tr><td> nk </td><td>1</td></tr>
+        <tr><td> k␣ </td><td>1</td></tr>
+        <tr><td> he </td><td>1</td></tr>
+        <tr><td> er </td><td>1</td></tr>
+        <tr><td> re </td><td>2</td></tr>
+        <tr><td> ef </td><td>1</td></tr>
+        <tr><td> fo </td><td>1</td></tr>
+        <tr><td> or </td><td>1</td></tr>
+        <tr><td> e␣ </td><td>1</td></tr>
+        <tr><td> ␣I </td><td>1</td></tr>
+        <tr><td> ␣a </td><td>1</td></tr>
+        <tr><td> am </td><td>1</td></tr>
+    </tbody>
+    </table>
+</section>
+<section>
+    <p>You can then predict the next character based on how likely each possible character is to follow the current one.</p>
+    <p>This is an elegant and efficient solution ( O(N)  for counting and  O(1)  for table lookup). So, dear reader, why couldn’t we build our frontier models on this architecture? Because the model is dumb.</p>
+    <p>Switch from character pairs to word pairs and look at the original example about the millennium problems. If you take only the word before the blank, you get  book __ . Now “was” seems like a reasonable choice because “book” appears to be the subject. But that is only true if we disregard the rest of the sentence. You cannot disregard the rest of the sentence because it contains important information. So what can we do instead? That is where transformers come into the picture.</p>
+</section>
+<section>
+    <h3>Word tokenization</h3>
+    <ul class="token-list">
+        <li>I</li>
+        <li>think</li>
+        <li>therefore</li>
+        <li>I</li>
+        <li>am.</li>
+    </ul>
+</section>
+<section>
+    <h2>Transformers</h2>
+    <p>In a nutshell, transformer models relate each word in the sentence to the other words in the sentence. This process is called attention. It helps the model understand the context in which the words are related to one another. Moreover, each word in the sentence is embedded, meaning that it has an n-dimensional representation in vector space. These vectors are supposed to signify the meanings of the words. Attention changes the meaning of a word according to the surrounding words and adjusts how much each of those words contributes to its meaning. For example, in one sentence, “man” could signify a male human being, but in another, it could denote a person. So attention will produce different vector representations for these two instances of the word.</p>
+    <p>In conclusion, transformer models relate each word in the sentence to all the others to understand the sentence in context.</p>
+    <p><a href="transformer-visualizer.html">Explore the interactive transformer visualization</a></p>
+</section>
+
+
+
+
+
+            </main>
+        <footer>
+            <h2 id="photo-sources">Citations</h2>
+            <ul>
+                <li>Logo created by our team</li>
+                
+<li>Our team wrote the text for this page.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Steve_Jobs_presents_iPhone.jpg">Blake Patterson</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Motorola_Q_1.jpg">Skinny Mike</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons</li>
+
+            </ul>
+            
+<form action="vote.html" method="post">
+    <fieldset>
+        <legend>Thank you for reading this page! Please let us know if this page was helpful to you!</legend>
+        <p>Was it helpful?</p>
+        <input type="radio" checked name="helpful" id="yes" value="helpful">
+        <label for="yes">Yes</label>
+        <input type="radio" checked name="helpful" id="no" value="unhelpful">
+        <label for="no">No</label>
+        <!-- We use a div so we can align the label and textarea side by side
+     and stack them on each other when viewed by smaller screens. -->
+        <div id="comments-row">
+            <label for="comments">Comments:</label>
+            <textarea id="comments" name="comments" placeholder="Enter your comments here!" minlength="5"></textarea>
+        </div>
+        <button type="submit">Vote</button>
+    </fieldset>
+</form>
+
+        </footer>
+    </body>
+</html>

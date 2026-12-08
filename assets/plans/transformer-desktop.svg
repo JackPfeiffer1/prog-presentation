@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="1960.58" viewBox="-1.89 -2.87 1004 1960.58" role="img">
+  <title>transformer — original desktop Excalidraw wireframe</title>
+  <rect stroke="#415A77" stroke-width="1" fill="#E0E1DD" stroke-linejoin="round" stroke-linecap="round" x="0.11" y="-0.87" width="1000" height="1956.58" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="10" y="22.48">&lt;body&gt;</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" x="80" y="40" width="840" height="90" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="88" y="56.48">&lt;header&gt;</tspan>
+  </text>
+  <rect stroke="#778DA9" stroke-width="1" fill="#1B263B" stroke-linejoin="round" stroke-linecap="round" rx="8" x="100" y="60" width="50" height="50" />
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="middle" xml:space="preserve">
+    <tspan x="125" y="89.52">logo</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="125.48">&lt;img&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="28" text-anchor="start" xml:space="preserve">
+    <tspan x="170" y="90.88">Machine Learning</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="170" y="112.88">&lt;h1&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" xml:space="preserve">
+    <tspan x="550" y="87.36">Home   Neural Networks   Transformers</tspan>
+  </text>
+  <rect stroke="#778DA9" stroke-width="1" fill="#778DA9" stroke-linejoin="round" stroke-linecap="round" x="783.13" y="94.32" width="112.03" height="3.54" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="550" y="113.48">&lt;nav&gt; &lt;ul&gt; &lt;li&gt; </tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" x="70" y="145.29" width="860" height="1405.07" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="74" y="160.48">&lt;main&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="80" y="170" width="840" height="150" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="80" y="169.66" width="840" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="90" y="196.14">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="32" text-anchor="start" xml:space="preserve">
+    <tspan x="99.81" y="234.21">Transformers</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="343.67" y="215.32">&lt;h1&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="266.23">Transformers (not Michael Bay’s) are the basis of many of the most popular AIs, including OpenAI’s GPT (generative</tspan>
+    <tspan x="100" y="284.98">pretrained &lt;em&gt;transformer&lt;/em&gt;), Anthropic’s Claude, and Google’s Gemini. Understanding transformers will supply</tspan>
+    <tspan x="100" y="303.73">you with a better understanding of machine learning.</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="335.04" y="306.29">&lt;p&gt; </tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="80.26" y="568.19" width="314.48" height="340" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="82.05" y="562.52" width="309.28" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="91.4" y="589.18">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="24" text-anchor="start" xml:space="preserve">
+    <tspan x="101.24" y="619.56">&lt;h3&gt;N-gram models&lt;/h3&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="662.76" y="564.89" width="260" height="340" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="669.47" y="828.12" width="247.42" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="672.35" y="589.16">&lt;figure&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#1B263B" stroke-linejoin="round" stroke-linecap="round" rx="8" x="682.04" y="602.49" width="220" height="220" />
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" xml:space="preserve">
+    <tspan x="790" y="487.28">Image</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="688.2" y="621.51">&lt;img&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="683.6" y="859.34">A Motorola Q with a physical keyboard</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="681.89" y="885.5">&lt;figcaption&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="74.68" y="1252.22" width="840" height="212.65" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="74.46" y="1242.34" width="840" height="8.14" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="83.35" y="1263.88">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="96.92" y="1291.38">&lt;p&gt;You can then predict the next character based on how likely each possible character is to follow the current one.&lt;/p&gt;</tspan>
+    <tspan x="96.92" y="1310.13">    &lt;p&gt;This is an elegant and efficient solution ( O(N)  for counting and  O(1)  for table lookup). So, dear reader, why</tspan>
+    <tspan x="96.92" y="1328.88">couldn’t we build our frontier models on this architecture? Because the model is dumb.&lt;/p&gt;</tspan>
+    <tspan x="96.92" y="1347.63">    &lt;p&gt;Switch from character pairs to word pairs and look at the original example about the millennium problems. If you</tspan>
+    <tspan x="96.92" y="1366.38">take only the word before the blank, you get  book __ . Now “was” seems like a reasonable choice because “book”</tspan>
+    <tspan x="96.92" y="1385.13">appears to be the subject. But that is only true if we disregard the rest of the sentence. You cannot disregard the rest of</tspan>
+    <tspan x="96.92" y="1403.88">the sentence because it contains important information. So what can we do instead? That is where transformers come</tspan>
+    <tspan x="96.92" y="1422.63">into the picture.&lt;/p&gt;</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="717.56" y="1427.89">&lt;p&gt;</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" x="79.95" y="1747.08" width="840" height="200" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="95.91" y="1772.43">&lt;footer&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="22" text-anchor="start" xml:space="preserve">
+    <tspan x="132.38" y="1798.18">Citations</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="246" y="1780.19">&lt;h2&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="9.26" text-anchor="start" xml:space="preserve">
+    <tspan x="131.16" y="1822.48">&lt;a href="https://commons.wikimedia.org/wiki/File:Steve_Jobs_presents_iPhone.jpg"&gt;Blake Patterson&lt;/a&gt;, &lt;a</tspan>
+    <tspan x="131.16" y="1834.06">href="https://creativecommons.org/licenses/by/2.0"&gt;CC BY 2.0&lt;/a&gt;, via Wikimedia Commons</tspan>
+    <tspan x="131.16" y="1845.64" />
+    <tspan x="131.16" y="1857.22">    &lt;a href="https://commons.wikimedia.org/wiki/File:Motorola_Q_1.jpg""&gt;Blake Patterson&lt;/a&gt;, &lt;a</tspan>
+    <tspan x="131.16" y="1868.8">href="https://creativecommons.org/licenses/by/2.0"&gt;CC BY 2.0&lt;/a&gt;, via Wikimedia Commons</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="17.65" text-anchor="start" xml:space="preserve">
+    <tspan x="154.16" y="1915.36">&lt;p&gt; &lt;a&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="28" text-anchor="start" xml:space="preserve">
+    <tspan x="644.83" y="1849.48">Future interaction</tspan>
+    <tspan x="644.83" y="1884.48">space</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="84.22" y="350.37" width="829.46" height="193.43" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="84.07" y="350.06" width="829.46" height="7.9" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="12.84" text-anchor="start" xml:space="preserve">
+    <tspan x="93.94" y="376.37">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="31.73" text-anchor="start" xml:space="preserve">
+    <tspan x="102.61" y="413.75">Before Transformers</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="12.84" text-anchor="start" xml:space="preserve">
+    <tspan x="447.52" y="397.57">&lt;h2&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="14.81" text-anchor="start" xml:space="preserve">
+    <tspan x="103.81" y="445.41">&lt;p&gt;If I asked you to fill in the blank in the sentence “The solutions of the millennium in the book __ missing,” how would</tspan>
+    <tspan x="103.81" y="463.93">you do it? That is the central problem of language models. You know that the blank is “were,” but how? Hopefully, you</tspan>
+    <tspan x="103.81" y="482.44">inferred the correct answer from the “context.” According to the standard conventions of English, “solutions” is the</tspan>
+    <tspan x="103.81" y="500.96">subject, so the verb should agree with it. But how does ChatGPT know this? How can a machine understand context?</tspan>
+    <tspan x="103.81" y="519.47">&lt;/p&gt;</tspan>
+  </text>
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="14.02" text-anchor="start" xml:space="preserve">
+    <tspan x="88.9" y="669.73">&lt;p&gt;For instance, put yourself in the shoes of</tspan>
+    <tspan x="88.9" y="685.85">the developers at Apple. </tspan>
+    <tspan x="88.9" y="701.96">Steve Jobs has just unveiled the iPhone, a</tspan>
+    <tspan x="88.9" y="718.08">product that revolutionized </tspan>
+    <tspan x="88.9" y="734.2">the cellphone industry and the tech scene in</tspan>
+    <tspan x="88.9" y="750.32">general. Jobs’s idea was to</tspan>
+    <tspan x="88.9" y="766.44"> give developers more design freedom by</tspan>
+    <tspan x="88.9" y="782.56">getting rid of that chunky </tspan>
+    <tspan x="88.9" y="798.68">keyboard. There is one problem for you:</tspan>
+    <tspan x="88.9" y="814.8">typing on a touchscreen is</tspan>
+    <tspan x="88.9" y="830.91"> imprecise and leads to errors. How would you</tspan>
+    <tspan x="88.9" y="847.03">solve this problem?&lt;/p&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="403.44" y="565.28" width="247.69" height="340" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="403.43" y="828.52" width="243.15" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="413.59" y="591.9">&lt;figure&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#1B263B" stroke-linejoin="round" stroke-linecap="round" rx="8" x="423.1" y="605.23" width="220" height="220" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="429.44" y="624.43">&lt;img&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="414.4" y="860.31">Steve Jobs presents the original iPhone</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="423.13" y="888.42">&lt;figcaption&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="83.97" y="928.41" width="405.75" height="303.76" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="12.84" text-anchor="start" xml:space="preserve">
+    <tspan x="91.59" y="940.73">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15.04" text-anchor="start" xml:space="preserve">
+    <tspan x="96.48" y="991.18">&lt;p&gt;Autocorrection. You can match each typed word to a</tspan>
+    <tspan x="96.48" y="1009.99">word in the English dictionary. </tspan>
+    <tspan x="96.48" y="1028.79">As a matter of fact, that is why you have a  </tspan>
+    <tspan x="96.48" y="1047.6">words file on your Linux system. </tspan>
+    <tspan x="96.48" y="1066.4">But another way to autocorrect is to count character</tspan>
+    <tspan x="96.48" y="1085.21">pairs in English text. </tspan>
+    <tspan x="96.48" y="1104.01">For example, here are the character pairs in the</tspan>
+    <tspan x="96.48" y="1122.81">sentence “I think therefore I am.”&lt;/p&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="526.26" y="925.18" width="395.77" height="308.31" />
+  <rect stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" rx="8" x="575.87" y="990.8" width="286.76" height="237.57" />
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="12.36" text-anchor="start" xml:space="preserve">
+    <tspan x="554.52" y="959.96">Character pairs in “I think therefore I am”, ␣ represents a space</tspan>
+  </text>
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="11.13" text-anchor="start" xml:space="preserve">
+    <tspan x="530.34" y="942.17">&lt;caption&gt;</tspan>
+  </text>
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="576.39,1015.52 863.44,1015.57" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="716.44,989.87 716.47,1228.45" />
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" xml:space="preserve">
+    <tspan x="600.96" y="1008.23">Character Pair</tspan>
+  </text>
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" xml:space="preserve">
+    <tspan x="753.18" y="1009.06">Count</tspan>
+  </text>
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="575.54,1089.9 862.71,1091.07" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="576.84,1041.72 863.38,1040.01" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="578.98,1065.85 866.71,1063.92" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="577.34,1109.43 867.29,1110.37" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="575.9,1128.1 864.8,1129.84" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="577.84,1146.29 861.23,1147.5" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="577.18,1164.54 865.3,1164.79" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="577.15,1178.83 860.73,1180.3" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="576.2,1197.93 866.52,1197.67" />
+  <polyline stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" points="579.27,1211.16 868.25,1210.19" />
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="78.23" y="1489" width="840" height="244.3" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="86.72" y="1500.46">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="99.89" y="1565.9">&lt;p&gt;In a nutshell, transformer models relate each word in the sentence to the other words in the sentence. This process</tspan>
+    <tspan x="99.89" y="1584.65">is called attention. It helps the model understand the context in which the words are related to one another. Moreover,</tspan>
+    <tspan x="99.89" y="1603.4">each word in the sentence is embedded, meaning that it has an n-dimensional representation in vector space. These</tspan>
+    <tspan x="99.89" y="1622.15">vectors are supposed to signify the meanings of the words. Attention changes the meaning of a word according to the</tspan>
+    <tspan x="99.89" y="1640.9">surrounding words and adjusts how much each of those words contributes to its meaning. For example, in one</tspan>
+    <tspan x="99.89" y="1659.65">sentence, “man” could signify a male human being, but in another, it could denote a person. So attention will produce</tspan>
+    <tspan x="99.89" y="1678.4">different vector representations for these two instances of the word.&lt;/p&gt;</tspan>
+    <tspan x="99.89" y="1697.15">    &lt;p&gt;In conclusion, transformer models relate each word in the sentence to all the others to understand the sentence in</tspan>
+    <tspan x="99.89" y="1715.9">context.&lt;/p&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="31.6" text-anchor="start" xml:space="preserve">
+    <tspan x="114.28" y="1539.12">Transformers</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="12.84" text-anchor="start" xml:space="preserve">
+    <tspan x="435.56" y="1525.29">&lt;h2&gt;</tspan>
+  </text>
+</svg>

@@ -1,0 +1,188 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1004" height="1294" viewBox="-3.72 -2 1004 1294" role="img">
+  <title>neural — original desktop Excalidraw wireframe</title>
+  <rect stroke="#415A77" stroke-width="1" fill="#E0E1DD" stroke-linejoin="round" stroke-linecap="round" x="-1.72" y="-0" width="1000" height="1290" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="10" y="22.48">&lt;body&gt;</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" x="80" y="40" width="840" height="90" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="88" y="56.48">&lt;header&gt;</tspan>
+  </text>
+  <rect stroke="#778DA9" stroke-width="1" fill="#1B263B" stroke-linejoin="round" stroke-linecap="round" rx="8" x="100" y="60" width="50" height="50" />
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="middle" xml:space="preserve">
+    <tspan x="125" y="89.52">logo</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="125.48">&lt;img&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="28" text-anchor="start" xml:space="preserve">
+    <tspan x="170" y="90.88">Machine Learning</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="170" y="112.88">&lt;h1&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Menlo,Consolas,monospace" font-size="16" text-anchor="start" xml:space="preserve">
+    <tspan x="550" y="87.36">Home   Neural Networks   Transformers</tspan>
+  </text>
+  <rect stroke="#778DA9" stroke-width="1" fill="#778DA9" stroke-linejoin="round" stroke-linecap="round" x="617.2" y="92.8" width="144" height="2" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="550" y="113.48">&lt;nav&gt; &lt;ul&gt; &lt;li&gt; </tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" x="70" y="145" width="860" height="905" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="74" y="160.48">&lt;main&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="80" y="170" width="840" height="150" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="80" y="170" width="840" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="90" y="196.48">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="32" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="234.72">Neural Networks</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="343.67" y="215.32">&lt;h1&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="266.4">A neural network is a machine learning model that stacks simple "neurons" in layers and learns</tspan>
+    <tspan x="100" y="285.15">weights and biases from data to map inputs to outputs. Neural networks are the building block</tspan>
+    <tspan x="100" y="303.9">of deep learning and transformers.</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="335.04" y="306.29">&lt;p&gt; </tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="80" y="340" width="560" height="340" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="80" y="340" width="560" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="90" y="366.48">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="24" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="397.04">How do neural networks work?</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="437.08" y="378.74">&lt;h2&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="428.4">The idea comes from neurons in the human brain. In</tspan>
+    <tspan x="100" y="447.15">1943 McCulloch and Pitts proposed the first math</tspan>
+    <tspan x="100" y="465.9">model of a neuron, and in 1958 Rosenblatt introduced</tspan>
+    <tspan x="100" y="484.65">the perceptron. Every network has 3 layers:</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="454.1" y="508.23">&lt;p&gt;</tspan>
+  </text>
+  <ellipse stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" cx="108" cy="520" rx="4" ry="4" />
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="124" y="524.4">Input layer: holds the raw features</tspan>
+  </text>
+  <ellipse stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" cx="108" cy="554" rx="4" ry="4" />
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="124" y="558.4">Hidden layers: weigh inputs, add a bias, pass it on</tspan>
+  </text>
+  <ellipse stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" cx="108" cy="588" rx="4" ry="4" />
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="124" y="592.4">Output layer: an activation function gives the prediction</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="611.62">&lt;ul&gt; &lt;li&gt;  </tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="660" y="340" width="260" height="340" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="660" y="340" width="260" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="670" y="366.48">&lt;figure&gt;</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#1B263B" stroke-linejoin="round" stroke-linecap="round" rx="8" x="680" y="380" width="220" height="220" />
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" xml:space="preserve">
+    <tspan x="790" y="487.28">Image</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="14" text-anchor="middle" xml:space="preserve">
+    <tspan x="790.86" y="509.44">neural-network.svg</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="686" y="398.48">&lt;img&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="680" y="624.48">An input, hidden and output</tspan>
+    <tspan x="680" y="640.73">layer, connected by weights.</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="680" y="662.48">&lt;figcaption&gt;</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="534.9" y="660.76">grid: 2fr 1fr</tspan>
+  </text>
+  <rect stroke="#415A77" stroke-width="1" fill="#FFFFFF" stroke-linejoin="round" stroke-linecap="round" x="79.14" y="700" width="840" height="330" />
+  <rect stroke="#415A77" stroke-width="1" fill="#415A77" stroke-linejoin="round" stroke-linecap="round" x="80" y="700" width="840" height="8" />
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="90" y="726.48">&lt;section&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="24" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="757.04">How does a network learn?</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="388.79" y="737.03">&lt;h2&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="788.4">Weights act like dials, biases shift the threshold. Training uses backpropagation in four steps:</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="715.31" y="789.66">&lt;p&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="142" y="826.4">Forward pass: inputs flow through and make a prediction</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="142" y="866.4">Error calculation: a loss function measures the mistake</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="142" y="906.4">Backward pass: the error is sent back through each layer</tspan>
+  </text>
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="20" text-anchor="middle" xml:space="preserve">
+    <tspan x="120.15" y="829.89">1)</tspan>
+  </text>
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="20" text-anchor="middle" xml:space="preserve">
+    <tspan x="119.85" y="863.92">2)</tspan>
+  </text>
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="20" text-anchor="middle" xml:space="preserve">
+    <tspan x="119.55" y="904.83">3)</tspan>
+  </text>
+  <text fill="#1e1e1e" font-family="Arial,Helvetica,sans-serif" font-size="20" text-anchor="middle" xml:space="preserve">
+    <tspan x="120.1" y="946.59">4)</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="142" y="946.4">Weight update: gradient descent nudges weights to reduce error</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="720" y="824.48">&lt;ol&gt; &lt;li&gt;</tspan>
+  </text>
+  <text fill="#0D1B2A" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="994.4">Repeating this lets the network generalize to new data, but too many parameters cause overfitting.</tspan>
+  </text>
+  <text fill="#415A77" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="766.57" y="1001.39">&lt;p&gt;</tspan>
+  </text>
+  <rect stroke="#0D1B2A" stroke-width="1" fill="#0D1B2A" stroke-linejoin="round" stroke-linecap="round" x="80" y="1070" width="840" height="200" />
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="88" y="1086.48">&lt;footer&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="22" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="1121.12">Citations</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="183.94" y="1114.19">&lt;h2&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="1149.44">Text: Fangfang Lee, "What is a neural network?",</tspan>
+    <tspan x="100" y="1166.94">IBM Think, 2021</tspan>
+    <tspan x="100" y="1184.44">Image: Glosser.ca, CC BY-SA 3.0,</tspan>
+    <tspan x="100" y="1201.94">via Wikimedia Commons</tspan>
+  </text>
+  <text fill="#778DA9" font-family="Menlo,Consolas,monospace" font-size="13" text-anchor="start" xml:space="preserve">
+    <tspan x="100" y="1224.48">&lt;p&gt; &lt;a&gt;</tspan>
+  </text>
+  <text fill="#E0E1DD" font-family="Arial,Helvetica,sans-serif" font-size="28" text-anchor="start" xml:space="preserve">
+    <tspan x="640" y="1166.88">Future interaction</tspan>
+    <tspan x="640" y="1201.88">space</tspan>
+  </text>
+</svg>
