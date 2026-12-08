@@ -1,0 +1,167 @@
+/* Applied only inside the deck. All visible copy, images, links, canvases and
+   controls are elements from the original website. */
+html[data-projector] {
+  --gutter: clamp(22px,4vw,76px);
+  --content: min(100%, 1560px);
+  --gap: clamp(12px,1.9vh,22px);
+  --inset: clamp(15px,1.6vw,28px);
+  --nav-height: clamp(60px,8.1vh,82px);
+  --reading: clamp(16px,min(1.42vw,2.23vh),28px);
+  height:100%; overflow:clip; background:var(--cream); color-scheme:light;
+}
+[data-projector] *,[data-projector] *::before,[data-projector] *::after {box-sizing:border-box}
+[data-projector] body {
+  display:grid;grid-template-rows:var(--nav-height) minmax(0,1fr);
+  width:100%;max-width:none;min-height:0;height:100%;overflow:clip;
+  margin:0;padding:0;color:var(--navy);background:var(--cream);
+  font-family:Inter,Arial,sans-serif;font-size:var(--reading);line-height:1.42;
+}
+[data-projector] body > header {
+  display:flex;align-items:center;justify-content:flex-start;gap:clamp(12px,2vw,32px);flex-wrap:nowrap;
+  width:100%;height:100%;max-width:none;margin:0;
+  padding:0 max(var(--gutter), calc((100vw - 1408px)/2));border-bottom:0;
+}
+[data-projector] header img {width:clamp(40px,5.6vh,62px);height:auto}
+[data-projector] header p {white-space:nowrap;font-size:clamp(21px,2.15vw,39px);color:var(--cream)}
+[data-projector] header nav {margin-left:auto;padding:0;justify-content:flex-end}
+[data-projector] header ul {gap:clamp(14px,1.9vw,32px);list-style:none}
+[data-projector] header nav a {font-size:clamp(13px,1.28vw,22px);white-space:nowrap}
+[data-projector] body > main {
+  display:grid;min-height:0;width:var(--content);height:100%;margin:0 auto;gap:var(--gap);
+  padding:var(--gap) var(--gutter) clamp(30px,4.8vh,52px);
+}
+[data-projector] body > footer {display:none}
+[data-projector] main :is(section,figure,article) {
+  min-width:0;min-height:0;margin:0;background:white;color:var(--navy);
+  padding:var(--inset);border:2px solid var(--border);border-top:6px solid var(--border-top);
+}
+[data-projector] main :is(h1,h2,h3) {line-height:1.09;margin:0 0 .35em;padding:0;color:#101b25}
+[data-projector] main h1 {font-size:clamp(29px,min(3.5vw,5.3vh),63px)}
+[data-projector] main h2 {font-size:clamp(23px,min(2.4vw,3.5vh),43px)}
+[data-projector] main h3 {font-size:clamp(18px,min(1.9vw,2.8vh),33px)}
+[data-projector] main :is(p,li) {font-size:inherit;line-height:1.42}
+[data-projector] main p {margin:.45em 0}
+[data-projector] main p:last-child {margin-bottom:0}
+[data-projector] main :is(ol,ul) {padding-left:1.4em;margin:.6em 0 0}
+[data-projector] main li+li {margin-top:.42em}
+[data-projector] main figure {display:flex;flex-direction:column;gap:8px}
+[data-projector] main figcaption {padding:.5em .65em;font-size:clamp(13px,1.2vw,22px);line-height:1.22}
+
+/* The desktop and phone versions use the same banner and topic links. */
+[data-projector=home] body > main {grid-template-rows:minmax(0,1.05fr) auto minmax(140px,.85fr)}
+[data-projector=home] main > img {width:100%;height:100%;object-fit:cover;object-position:50% 47%;margin:0}
+[data-projector=home] main > section {align-content:center}
+[data-projector=home] main > section p {max-width:85ch}
+[data-projector=home] main > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);height:auto}
+[data-projector=home] main article {position:static;padding:var(--inset);height:auto;display:flex;align-items:flex-start;flex-direction:column}
+[data-projector=home] main article > * {padding:0}
+[data-projector=home] main article p {margin:0}
+[data-projector=home] main .readmore {position:static;margin-top:auto;padding-top:.5em;font-size:.94em}
+
+@media (max-width:600px) {
+  html[data-projector=home] {--gutter:12px;--gap:7px;--inset:9px;--reading:clamp(12px,1.98vh,15px);--nav-height:70px}
+  [data-projector=home] body > header {display:grid;grid-template-columns:auto auto;grid-template-rows:36px 25px;gap:2px 10px;justify-content:center;align-content:center;padding:0}
+  [data-projector=home] header img {width:30px;margin:0}
+  [data-projector=home] header p {font-size:20px}
+  [data-projector=home] header nav {grid-column:1/-1;margin:0;justify-content:center}
+  [data-projector=home] header nav a {font-size:11px}
+  [data-projector=home] header ul {gap:16px}
+  [data-projector=home] body > main {padding:7px var(--gutter) 12px;grid-template-rows:minmax(62px,1fr) auto minmax(0,1.75fr)}
+  [data-projector=home] main > img {content:url('../assets/ml-banner-mobile.jpg');object-position:50% 49%}
+  [data-projector=home] main > div {grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:5px}
+  [data-projector=home] main :is(article,section) {border-width:1px;border-top-width:3px}
+  [data-projector=home] main h1 {font-size:22px}
+  [data-projector=home] main h2 {font-size:17px}
+  [data-projector=home] main p {line-height:1.25}
+  [data-projector=home] main article {position:relative;justify-content:center;padding:6px 11px}
+  [data-projector=home] main article h2 {margin:0 0 2px}
+  [data-projector=home] main article .readmore {position:absolute;top:7px;right:9px;bottom:auto;font-size:10px;padding:0}
+}
+
+/* Neural Networks: the explanation and its original Build a Network figure
+   share the projector so the presenter need not scroll between them. */
+[data-projector=neural] body > main {grid-template: auto minmax(0,1fr) / minmax(0,1.26fr) minmax(0,.86fr)}
+[data-projector=neural] main > section:first-child {grid-column:1/-1}
+[data-projector=neural] main > .split {display:contents}
+[data-projector=neural] main > .split > section {display:none}
+[data-projector=neural] .split > figure {grid-row:2;grid-column:2}
+[data-projector=neural] .split figure img {flex:1;min-height:0;object-fit:contain;align-self:center;width:100%;margin:0}
+[data-projector=neural] main > section:last-child {grid-row:2;grid-column:1;align-content:center}
+[data-projector=neural] main > section:last-child > p:last-child {display:none}
+[data-projector=neural] .network-link {display:inline-block;margin:6px 0 0;padding:.5em .8em;font-size:1em}
+[data-projector=neural][data-focus="1"] main > section:last-child {display:none}
+[data-projector=neural][data-focus="1"] main > .split > section {display:block;grid-row:2;grid-column:1;align-content:center}
+[data-projector=neural][data-focus="1"] main .split > section > p {display:none}
+
+/* Transformers: stage the original lesson and its two cited photographs. */
+[data-projector=transformers] body > main {grid-template: auto minmax(0,1fr) / minmax(0,1.15fr) minmax(0,1fr) minmax(0,.75fr)}
+[data-projector=transformers] main > * {display:none}
+[data-projector=transformers] main > section:first-child {display:block;grid-column:1/-1}
+[data-projector=transformers] main > section:nth-child(2) {display:block;align-content:center;grid-row:2;grid-column:1}
+[data-projector=transformers] main > figure {display:flex;grid-row:2}
+[data-projector=transformers] main > figure:nth-child(4) {grid-column:2}
+[data-projector=transformers] main > figure:nth-child(5) {grid-column:3}
+[data-projector=transformers] main figure img {width:100%;height:0;min-height:0;flex:1;object-fit:contain;margin:auto}
+[data-projector=transformers][data-focus="1"] main > section:nth-child(2) {display:none}
+[data-projector=transformers][data-focus="1"] main > section:nth-child(3) {display:block;align-content:center;grid-row:2;grid-column:1}
+[data-projector=transformers][data-focus="1"] main > figure:nth-child(4) {background:#10171e}
+[data-projector=transformers][data-focus="1"] main > figure:nth-child(4) figcaption {color:#e0e1dd;border-color:#778da9}
+
+/* Keep the actual canvas coordinate space and clickable controls in view. */
+[data-projector=builder] body > main {padding-bottom:clamp(58px,9vh,105px)}
+[data-projector=builder] main > section {display:grid;grid-template-rows:auto auto minmax(275px,1fr) auto;gap:var(--gap)}
+[data-projector=builder] main h1,[data-projector=builder] main p {margin:0}
+[data-projector=builder] main p {max-width:70ch}
+[data-projector=builder] canvas {width:100%;height:100%;min-height:0;display:block;max-width:none}
+[data-projector=builder] .network-buttons {margin:0;align-items:center;display:grid;grid-template-columns:repeat(3,1fr);place-items:center;gap:8px}
+[data-projector=builder] .network-buttons button {font-size:clamp(16px,1.5vw,26px);padding:.65em 1em}
+
+/* Transformer Visualizer. The five stage buttons and native previous/next
+   controls stay put while the original JS switches the active panel. */
+[data-projector=walkthrough] body > main {grid-template-rows:auto minmax(0,1fr)}
+[data-projector=walkthrough] main > section:first-child {display:grid;grid-template: auto auto / minmax(0,1fr) auto;gap:var(--gap);align-items:center}
+[data-projector=walkthrough] main > section:first-child > :is(h1,p,nav) {margin:0}
+[data-projector=walkthrough] main > section:first-child > :is(p,a,h2) {display:none}
+[data-projector=walkthrough] main > section:first-child > p:last-child {display:flex;grid-area:1/2;gap:.55em}
+[data-projector=walkthrough] main nav {grid-column:1/-1;grid-row:2;display:flex;flex-direction:row;align-items:stretch;gap:clamp(4px,1vw,16px)}
+[data-projector=walkthrough] main nav > span {align-self:center;transform:none}
+[data-projector=walkthrough] main nav button {font-size:clamp(15px,1.48vw,26px);padding:.5em .7em;min-height:0;line-height:1.15}
+[data-projector=walkthrough] main nav button > small {font-size:.66em;line-height:1.3}
+[data-projector=walkthrough] main nav button > span {font-weight:600;line-height:1.25}
+[data-projector=walkthrough] main nav + p button {font-size:clamp(14px,1.3vw,22px);padding:.48em .75em}
+[data-projector=walkthrough] main > div {height:auto;min-height:0}
+[data-projector=walkthrough] main > div > section:not([hidden]) {
+  height:100%;display:grid;align-content:center;align-items:center;column-gap:4%;row-gap:.35em;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);
+}
+[data-projector=walkthrough] main > div > section > :is(h2,p) {grid-column:1;margin:0}
+[data-projector=walkthrough] main > div > section > h2 {font-size:clamp(32px,min(4.6vw,7vh),84px);margin-bottom:.2em}
+[data-projector=walkthrough] main > div > section > hr {display:none}
+[data-projector=walkthrough] main > div > section > canvas {
+  grid-column:2;grid-row:1/span 6;width:min(100%,72vh);aspect-ratio:2;height:auto;
+  margin:0;align-self:center;justify-self:center;
+}
+[data-projector=walkthrough] main > div > section:nth-child(3):not([hidden]) {
+  display:grid;grid-template-columns:1fr;align-content:stretch;grid-template-rows:auto auto minmax(0,1fr);
+}
+[data-projector=walkthrough] main > div > section:nth-child(3) > h2 {font-size:clamp(27px,3.1vw,53px)}
+[data-projector=walkthrough] main > div > section:nth-child(3) > p:last-child {display:none}
+[data-projector=walkthrough] main section > div {display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:stretch;height:100%;margin:0;min-height:0}
+[data-projector=walkthrough] main section > div > div {display:flex;flex-direction:column;justify-content:center;height:100%;gap:0}
+[data-projector=walkthrough] main section > div > div p {margin:.1em 0 .45em}
+[data-projector=walkthrough] main section aside {
+  min-height:0;display:grid;align-content:center;justify-items:center;grid-template-columns:1fr;gap:0;
+  padding:8px 12px;text-align:center;
+}
+[data-projector=walkthrough] main aside :is(p,h3) {margin:.12em 0}
+[data-projector=walkthrough] main aside > p:has(strong) {display:none}
+[data-projector=walkthrough] main aside canvas {min-height:0;width:min(100%,43vh);max-height:18vh;aspect-ratio:2;object-fit:contain;margin:0}
+[data-projector=walkthrough] main th,[data-projector=walkthrough] main td {font-size:clamp(16px,1.6vw,29px);padding:.4em .55em;line-height:1.12}
+[data-projector=walkthrough] main table {margin:0}
+[data-projector=walkthrough] main :is(.highlight,nav button[aria-current="step"]) {color:white;background:var(--border-top)}
+@media(max-height:600px) and (min-width:601px) {
+  html[data-projector] {--nav-height:48px;--inset:9px;--gap:7px;--reading:15px}
+  [data-projector] body>main {padding-top:8px;padding-bottom:16px}
+  [data-projector=builder] main>section {grid-template-rows:auto auto minmax(0,1fr) auto}
+  [data-projector=walkthrough] main aside p:last-child {display:none}
+}

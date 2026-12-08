@@ -20,7 +20,10 @@
     "files": {
       "piano-c4.mp3": "https://tonejs.github.io/audio/salamander/C4.mp3",
       "piano-a4.mp3": "https://tonejs.github.io/audio/salamander/A4.mp3",
-      "piano-c5.mp3": "https://tonejs.github.io/audio/salamander/C5.mp3"
+      "piano-c5.mp3": "https://tonejs.github.io/audio/salamander/C5.mp3",
+      "piano-a3.mp3": "https://tonejs.github.io/audio/salamander/A3.mp3",
+      "piano-ds4.mp3": "https://tonejs.github.io/audio/salamander/Ds4.mp3",
+      "piano-fs4.mp3": "https://tonejs.github.io/audio/salamander/Fs4.mp3"
     }
   }
 }

@@ -1,0 +1,33 @@
+{
+  "model": {
+    "file": "tuxedo.glb",
+    "title": "Tuxedo Cat",
+    "creator": "vinish.dev",
+    "source": "https://vinish.dev/free-3d-models/cats",
+    "download": "https://vinish-models.pages.dev/cats/tuxedo.glb",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "changes": "The presentation stages the original model’s walk and sit animations on a custom keyboard, adjusts its coat and pose, and animates paw contact. entrance.mp4 is a 720p rendering of this scene for browsers without WebGL."
+  },
+  "film": {
+    "files": ["verdict.mp4", "verdict.jpg", "../keyboard/coat.jpg"],
+    "creator": "Johon Lee",
+    "sources": [
+      {
+        "title": "Cute Cat Sleeping on Keyboard with Laptop Screen",
+        "url": "https://www.pexels.com/video/cute-cat-sleeping-on-keyboard-with-laptop-screen-35609098/",
+        "sourceInSeconds": 5.4,
+        "sourceDurationSeconds": 3.85
+      },
+      {
+        "title": "Calm Cat Resting on Laptop Keyboard",
+        "url": "https://www.pexels.com/video/calm-cat-resting-on-laptop-keyboard-35609097/",
+        "sourceInSeconds": 21.2,
+        "sourceDurationSeconds": 4.4
+      }
+    ],
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "changes": "Two angles of the same cat, cropped and edited to a silent 8.29-second 24 fps sequence. The poster comes from the opening frame and the 3D coat texture uses a detail from the footage."
+  }
+}

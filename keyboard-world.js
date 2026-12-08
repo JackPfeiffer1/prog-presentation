@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { makeCatPerformance, makeFinaleFilm } from './cat-finale.js';
 
 const TAU = Math.PI * 2;
 const rgb = value => new THREE.Color(value);
@@ -413,11 +414,14 @@ export function mountKeyboard(container) {
   const host=document.createElement('div');
   host.style.cssText='width:100%;height:100%;position:relative;overflow:hidden;background:#263847;touch-action:pan-y';
   container.append(host);
+  const film=makeFinaleFilm(host);
   let renderer;
   try {renderer=new THREE.WebGLRenderer({alpha:false,antialias:true,powerPreference:'high-performance'});}
   catch {
     const stills=fallback(host); stills.setBeat(0);
-    return {setBeat:stills.setBeat,dispose(){stills.dispose();host.remove();}};
+    let timer=0;
+    return {setBeat(n){clearTimeout(timer);film.clear();stills.setBeat(n);if(n===3)timer=setTimeout(()=>film.showEntrance(),80);},
+      dispose(){clearTimeout(timer);stills.dispose();film.dispose();host.remove();}};
   }
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -447,6 +451,8 @@ export function mountKeyboard(container) {
   const axisY=new THREE.Vector3(0,1,0), axisX=new THREE.Vector3(1,0,0);
   const ray=new THREE.Raycaster(),hitPos=new THREE.Vector2();
   let w=0,h=0;
+  const cat=makeCatPerformance({scene,host,keys:instrument.keys,requestFrame:schedule,reduced,film});
+  let lostTimer=0;
 
   function resize(){
     w=host.clientWidth;h=host.clientHeight;
@@ -459,7 +465,11 @@ export function mountKeyboard(container) {
   }
   function setBeat(n){
     const next=rounded(Math.round(n),0,3);
-    if(stills){beat=next;stills.setBeat(next);return;}
+    if(stills){
+      clearTimeout(lostTimer);beat=next;stills.setBeat(next);film.clear();
+      if(next===3)lostTimer=setTimeout(()=>film.showEntrance(),80);
+      return;
+    }
     if(next===beat)return;
     const target=shots[next],distance=Math.abs(beat-next);
     const from=eye.clone(),to=vec(target.eye),toLook=vec(target.look);
@@ -477,6 +487,8 @@ export function mountKeyboard(container) {
       transition.aim=new THREE.CatmullRomCurve3([look.clone(),vec([1.6,1.33,.49]),vec([3.6,1.29,.51]),vec([6.0,1.30,.51]),vec([7.50,1.30,-.65]),toLook]);
     }
     beat=next;
+    cat.setBeat(next);
+    renderer.shadowMap.needsUpdate=true;
     targetRotation.set(0,0);
     instrument.writeDisplay(next);
     if(next>=2){
@@ -498,6 +510,9 @@ export function mountKeyboard(container) {
       blur=THREE.MathUtils.lerp(transition.fromBlur,transition.toBlur,e);
       if(t===1)transition=null;
     }
+    const feline=cat.sample(now,eye,look);
+    if(feline?.fov!==undefined){fov=feline.fov;blur=feline.blur;}
+    if(feline?.moved)renderer.shadowMap.needsUpdate=true;
     const ease=1-Math.exp(-dt*8);
     pointer.lerp(targetPointer,ease);rotation.lerp(targetRotation,ease);
     relative.copy(eye).sub(look);
@@ -521,7 +536,7 @@ export function mountKeyboard(container) {
     }
     if(post)post.render(scene,camera,camera.position.distanceTo(look),blur);
     else renderer.render(scene,camera);
-    if(transition||pressing||pointer.distanceToSquared(targetPointer)>1e-6||rotation.distanceToSquared(targetRotation)>1e-6)schedule();
+    if(transition||pressing||feline?.active||pointer.distanceToSquared(targetPointer)>1e-6||rotation.distanceToSquared(targetRotation)>1e-6)schedule();
   }
   function schedule(){
     if(raf||dead||!visible||stills)return;
@@ -555,7 +570,7 @@ export function mountKeyboard(container) {
   function onLeave(){if(!drag)targetPointer.set(0,0);schedule();}
   function cancelDrag(){drag=null;}
   function observeDocument(){if(!document.hidden)schedule();}
-  function onLoss(e){e.preventDefault();if(!stills&&!dead){canvas.style.display='none';stills=fallback(host);stills.setBeat(beat);}}
+  function onLoss(e){e.preventDefault();if(!stills&&!dead){canvas.style.display='none';stills=fallback(host);stills.setBeat(beat);if(beat===3)lostTimer=setTimeout(()=>film.showEntrance(),80);}}
   canvas.addEventListener('pointermove',onMove);
   canvas.addEventListener('pointerdown',onPress);
   canvas.addEventListener('pointerup',onRelease);
@@ -569,7 +584,7 @@ export function mountKeyboard(container) {
   return {
     setBeat,
     dispose(){
-      dead=true;cancelAnimationFrame(raf);dimensions.disconnect();presence.disconnect();
+      dead=true;clearTimeout(lostTimer);cat.dispose();film.dispose();cancelAnimationFrame(raf);dimensions.disconnect();presence.disconnect();
       document.removeEventListener('visibilitychange',observeDocument);
       canvas.removeEventListener('webglcontextlost',onLoss);
       const geometries=new Set(),materials=new Set(),textures=new Set();

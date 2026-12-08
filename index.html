@@ -9,12 +9,13 @@
 <link rel="icon" href="site/static/assets/logo.svg">
 <link rel="preload" href="assets/media/cat-at-keyboard.jpg" as="image" fetchpriority="high">
 <link rel="preload" href="assets/type/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="deck.css?v=projection-2">
 <link rel="stylesheet" href="laptop-portal.css">
+<link rel="stylesheet" href="cat-finale.css?v=2">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
-<main id="stage" aria-label="Machine learning presentation"></main>
+<main tabindex="-1" id="stage" aria-label="Machine learning presentation"></main>
 <dialog id="index" aria-labelledby="index-title">
 <div class="menu-inner">
 <div class="menu-head"><h1 id="index-title">Go to slide<span>.</span></h1><button id="close-index" aria-label="Close slide menu">×</button></div>
@@ -23,7 +24,10 @@
 <div class="sources">Piano recordings by <a href="https://github.com/sfzinstruments/SalamanderGrandPiano" target="_blank" rel="noreferrer">Alexander Holm</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a></div>
 </div>
 </dialog>
+<dialog id="fullscreen-help" aria-labelledby="fs-title">
+<div class="menu-inner"><h2 id="fs-title">Enter full screen</h2><p>The browser declined that request. Try the button below, or use your browser shortcut <kbd>F11</kbd>.</p><div class="fs-actions"><button type="button" data-retry>Enter full screen</button><button type="button" data-dismiss>Back to presentation</button></div></div>
+</dialog>
 <p class="sr" role="status" aria-live="polite" id="announce"></p>
-<script type="module" src="deck.js"></script>
+<script type="module" src="deck.js?v=projection-2"></script>
 </body>
 </html>
