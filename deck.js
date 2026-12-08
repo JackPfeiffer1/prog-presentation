@@ -185,15 +185,23 @@ slides.forEach((s,i)=>{const btn=document.createElement('button');btn.className=
 function openMenu(){if(menu.open){menu.close();return}for(const [i,btn]of [...list.children].entries()){if(i===slide)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')}menu.showModal();list.children[slide].focus()}
 function syncMute(){document.querySelector('#sound').textContent=muted?'Piano off':'Piano on';document.querySelector('#sound').setAttribute('aria-pressed',String(!muted))}
 function toggleSound(){muted=!muted;try{localStorage.setItem('piano-muted',muted?'yes':'no')}catch{}syncMute();if(!muted){unlock();piano('a4')}}
+async function toggleFullscreen(){
+  try {
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    document.querySelector('#announce').textContent='The browser could not change fullscreen mode.';
+  }
+}
 function handleKey(e){
   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;
   const key=e.key.toLowerCase();
-  if(menu.open){
+  if(menu.open&&key!=='f'){
     if(key==='g'||key==='escape'){e.preventDefault();e.stopPropagation();menu.close()}
     return;
   }
   if(e.target.closest?.('textarea,input,select,[contenteditable="true"]'))return;
-  if(!['g','r',' ','arrowright','arrowleft','arrowdown','arrowup','m','2','1','3'].includes(key))return;
+  if(!['g','r','f',' ','arrowright','arrowleft','arrowdown','arrowup','m','2','1','3'].includes(key))return;
   unlock();
   if(['1','2','3'].includes(key)){
     if(slide===11&&beat===1&&key==='2'){e.preventDefault();forward();return}
@@ -201,7 +209,8 @@ function handleKey(e){
     const w=frame?.contentWindow;if(w){w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key,bubbles:true}))}return;
   }
   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
-  if(key==='g')openMenu();else if(key==='r')go(slide,0,{restart:true,silent:true});
+  if(key==='f')toggleFullscreen();
+  else if(key==='g')openMenu();else if(key==='r')go(slide,0,{restart:true,silent:true});
   else if(key==='m')toggleSound();else if(key==='arrowleft'||key==='arrowup')back();else forward();
 }
 document.addEventListener('keydown',handleKey,true);
@@ -209,7 +218,7 @@ stage.addEventListener('pointerdown',unlock,true);
 stage.addEventListener('click',e=>{if(menu.open||e.target.closest('a,button,iframe,.world,canvas,[inert]'))return;forward()});
 document.querySelector('#close-index').onclick=()=>menu.close();
 document.querySelector('#sound').onclick=toggleSound;
-document.querySelector('#fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})};
+document.querySelector('#fullscreen').onclick=toggleFullscreen;
 menu.addEventListener('click',e=>{if(e.target===menu){const r=menu.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)menu.close()}});
 syncMute();
 function fromHash(){const [id,n]=location.hash.replace(/^#\/?/,'').split('/');let i=slides.findIndex(s=>s[0]===id);if(i<0)i=0;go(i,Number.isInteger(Number(n))?Number(n):0,{silent:true})}
