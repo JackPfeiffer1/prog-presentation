@@ -4,7 +4,7 @@ const targets = [
   [],
   ['main article:last-child', 'main article:nth-child(2) h2'],
   ['main > section:last-child ol', '.network-link'],
-  ['main > section:nth-child(3)', 'main > figure:first-of-type'],
+  ['main > section:nth-child(3)'],
   ['.network-buttons'],
   ['main > div > section:not([hidden])'],
 ];

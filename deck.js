@@ -2,7 +2,6 @@ import {slides, scene, catScene, openingLine, installStudies, setCreditBeat, set
 import {focusConnections} from './network-focus.js';
 import {installFullscreen} from './fullscreen.js';
 import {mountSiteFraming} from './site-framing.js';
-import {mountBuilderMotion} from './node-motion.js';
 import {makePiano} from './piano.js';
 import {mountLaptopPortal} from './laptop-portal.js';
 import {createClosingScene} from './closing-scene.js';
@@ -18,7 +17,7 @@ const photoCredits = {
   2: ['Glosser.ca · CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg'],
   3: ['Blake Patterson & Skinny Mike · CC BY 2.0','site/transformers.html#photo-sources'],
 };
-let slide=-1, beat=0, view, surface, frame, world, portal, framing, stopStudy=()=>{}, stopFocus=()=>{}, stopBuilderMotion=()=>{};
+let slide=-1, beat=0, view, surface, frame, world, portal, framing, stopStudy=()=>{}, stopFocus=()=>{};
 let phoneTransition=null, releasePrevious=null;
 const piano=makePiano();
 const closing=createClosingScene();
@@ -137,7 +136,6 @@ async function onFrameLoad(f){
   const doc=nearestFrameDoc();if(!doc)return;
   bindFullscreen(f.contentWindow);
   framing?.dispose();framing=mountSiteFraming(f,slide);
-  stopBuilderMotion();stopBuilderMotion=slide===4?mountBuilderMotion(f):()=>{};
   doc.addEventListener('keydown',handleKey,true);
   doc.addEventListener('pointerdown',unlock,true);
   f.contentWindow.addEventListener('demochange',nativeChange);
@@ -184,7 +182,6 @@ function go(i,b=0,options={}){
   releasePrevious?.(false);
   const old=view,oldWorld=world,oldIndex=slide;
   phoneTransition?.skipTransition();
-  stopBuilderMotion();stopBuilderMotion=()=>{};
   framing?.dispose({discard:true});framing=null;
   portal?.dispose();portal=null;stopFocus();stopFocus=()=>{};
   stopStudy();stopStudy=()=>{};world=null;frame=null;

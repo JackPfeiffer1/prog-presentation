@@ -2,7 +2,7 @@ import {mountSplitStudy} from './node-motion.js';
 // Each entry follows one row of the presenters’ final script.
 export const slides = [
   ['prediction', 'The first prediction', 3], ['homepage', 'Homepage', 1],
-  ['neural', 'Neural networks', 1], ['transformers', 'Transformers', 1],
+  ['neural', 'Neural networks', 1], ['transformers', 'Transformers', 0],
   ['network', 'Build a network', 6], ['attention', 'Follow a transformer', 4],
   ['next-pass', 'One more afternoon', 2], ['team', 'Two authors, one site', 2],
   ['review', 'Code review', 2], ['common', 'One stylesheet', 2],
