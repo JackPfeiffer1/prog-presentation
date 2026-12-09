@@ -20,6 +20,8 @@ const score = new Map([
 
 export function makePiano(){
   let context, ready, muted=false, sequence=0;
+  // Original XP Error.wav from the Windows sound archive at lelegofrog.github.io.
+  const crash=new Audio();
   const buffers=new Map(), voices=new Set();
   try{muted=localStorage.getItem('piano-muted')==='yes'}catch{}
   function unlock(){
@@ -36,6 +38,7 @@ export function makePiano(){
   }
   function hush(){
     sequence++;
+    if(!crash.paused){crash.pause();crash.currentTime=0}
     if(!context)return;
     const now=context.currentTime;
     for(const {source,amp} of voices){
@@ -72,5 +75,11 @@ export function makePiano(){
     try{localStorage.setItem('piano-muted',muted?'yes':'no')}catch{}
     if(muted)hush();else{unlock();perform([[62,0,.28,.55],[69,.22,.46,.55]])}
   }
-  return {unlock,toggle,hush,get muted(){return muted},cue(slide,beat){perform(score.get(slide+'/'+beat))}};
+  return {unlock,toggle,hush,get muted(){return muted},cue(slide,beat){if(slide===11 && beat===2 && !crash.src)crash.src='assets/media/windows-xp-error.wav';
+      if(slide===11 && beat===3){
+        hush();
+        if(muted)return;
+        if(!crash.src)crash.src='assets/media/windows-xp-error.wav';
+        crash.currentTime=0;crash.play().catch(()=>{});
+      }else perform(score.get(slide+'/'+beat))}};
 }

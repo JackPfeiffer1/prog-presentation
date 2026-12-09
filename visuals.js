@@ -1,3 +1,4 @@
+import {mountRunaway} from './runaway-network.js';
 import {mountSplitStudy} from './node-motion.js';
 // Each entry follows one row of the presenters’ final script.
 export const slides = [
@@ -6,7 +7,7 @@ export const slides = [
   ['network', 'Build a network', 6], ['attention', 'Follow a transformer', 4],
   ['next-pass', 'One more afternoon', 2], ['team', 'Two authors, one site', 2],
   ['review', 'Code review', 2], ['common', 'One stylesheet', 2],
-  ['merge', 'The folder rename', 3], ['limits', 'What happens at the limit?', 2],
+  ['merge', 'The folder rename', 3], ['limits', 'What happens at the limit?', 3],
   ['next-term', 'Next semester', 1], ['keyboard', 'The last prediction', 3],
 ];
 const photo = document.querySelector('#stage .photo-wall').outerHTML;
@@ -65,7 +66,9 @@ export function scene(i,b) {
   }
   if(i===11){
     if(!b) return wrap(title('One more press?'),'<div class="boundary">'+label('FINAL STAGE')+'<div class="end-stage">Prediction</div><button type="button" disabled>Next →</button></div>');
-    return wrap(title(b===1?'Try for nine.':'Still eight.'),'<div class="limit-study"><div class="counter"><span>'+ (b===1?'7':'8')+'</span><small> / 8</small></div><div class="ticks">'+Array.from({length:8},(_,i)=>'<i class="'+(i===7&&b===1?'off':'')+'"></i>').join('')+'</div><button type="button" data-limit '+(b===2?'disabled':'')+'>Add hidden (2)</button>'+(b===2?'<p class="attempts"><span>0</span> key presses</p>':'')+'</div>',b===1?'ice':'ink');
+    if(b===2)return '<div class="overload"><div><h1 class="headline">Still eight.</h1><div class="counter"><span>8</span><small> / 8</small></div><p class="attempts"><span>0</span> key presses</p></div><figure class="runaway"><figcaption>Without the limit</figcaption><canvas aria-label="Three fully connected layers growing automatically"></canvas><p><b data-nodes>3</b> nodes <span>·</span> <b data-links>2</b> connections</p></figure></div>';
+    if(b===3)return '<div class="xp-stop"><div>A problem has been detected and Windows has been shut down to prevent damage to your computer.<br><br>MEMORY_MANAGEMENT<br><br>If this is the first time you’ve seen this Stop error screen, restart your computer. If this screen appears again, follow these steps:<br><br>Check to make sure any new hardware or software is properly installed. If this is a new installation, ask your hardware or software manufacturer for any Windows updates you might need.<br><br>Technical information:<br><br>*** STOP: 0x0000001A (0x00041287, 0x035D8000, 0x00000000, 0x00000000)<br><br>Beginning dump of physical memory<br>Physical memory dump complete.</div></div>';
+    return wrap(title('Try for nine.'),'<div class="limit-study"><div class="counter"><span>7</span><small> / 8</small></div><div class="ticks">'+Array.from({length:8},(_,i)=>'<i class="'+(i===7?'off':'')+'"></i>').join('')+'</div><button type="button" data-limit>Add hidden (2)</button></div>','ice');
   }
   if(i===12) return '<div class="handoff"><div>'+label('NEXT SEMESTER')+title(b?'Try to<br><em>break it.</em>':'Build together.')+'</div><div class="handoff-target"><button type="button" class="build-target" data-prototype>'+ (b?'Try it':'Prototype')+'</button><i class="editor-name jack">Jack</i><i class="editor-name amir">Amir</i></div></div>';
   return '';
@@ -110,6 +113,8 @@ export function installStudies(el, beatNext){
   const hit=el.querySelector('[data-hit]');if(hit){let px=.66,py=.39;const draw=bindCanvas(hit,(c,w,h)=>{const cx=w*.48,cy=h*.53,r=Math.min(w,h)*.33,x=px*w,y=py*h,inside=Math.hypot(x-cx,y-cy)<=r;c.fillStyle=inside?'#a3b5c4':'#c5cdd0';c.strokeStyle='#415a77';c.lineWidth=2;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([5,5]);c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke();c.setLineDash([]);for(const [a,b]of [[cx,cy],[x,y]]){c.fillStyle='#0d1b2a';c.beginPath();c.arc(a,b,5,0,Math.PI*2);c.fill()}el.querySelector('.hit-reading').textContent=inside?'distance ≤ radius · hit':'distance > radius · miss'});hit.onpointermove=e=>{let r=hit.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=(e.clientY-r.top)/r.height;draw()};}
   let clicks=0;
   for(const button of el.querySelectorAll('[data-dead]'))button.onclick=()=>{clicks++;el.querySelector('.click-counter').textContent=clicks+' click'+(clicks===1?'':'s')};
+  const runaway=el.querySelector('.runaway');
+  if(runaway)clean.push(mountRunaway(runaway));
   const attempts=el.querySelector('.attempts span');
   if(attempts){
     const start=performance.now();

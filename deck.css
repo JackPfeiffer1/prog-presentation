@@ -119,3 +119,13 @@ dialog{color:var(--ink);background:var(--paper);border:0;padding:0;width:min(760
 .replay-split{position:absolute;right:0;bottom:-2.7em;background:transparent;color:var(--steel);font:clamp(11px,.95vw,16px) Plex;border:0;border-bottom:1px solid var(--blue);padding:4px 0}
 @media(max-aspect-ratio:1/1){.credit-change{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:4vh}.review-evidence .credit-prints{display:none}.credit-source{font-size:clamp(12px,3.2vw,23px)}}
 .credit-line{min-height:2.8em;align-items:center}.wrap-tag{line-height:1.35}
+
+.overload{position:absolute;inset:0;background:var(--ink);color:var(--paper);display:grid;grid-template-columns:1fr 1.6fr;align-items:center;gap:4vw;padding:7vh 6vw}
+.overload .counter{font-size:clamp(36px,5vw,94px);margin-top:5vh}
+.runaway{margin:0;min-width:0}.runaway figcaption{font:500 clamp(22px,3vw,54px) Space;letter-spacing:-.045em}
+.runaway canvas{display:block;width:100%;height:52vh;margin:2vh 0;pointer-events:none}
+.runaway p{margin:0;font:clamp(12px,1.35vw,26px) Plex,monospace;color:#bacadc;font-variant-numeric:tabular-nums}
+.runaway p span{margin:0 .4em}.runaway b{color:white}
+.xp-stop{position:absolute;inset:0;background:#000082;color:white;padding:3vh 2vw;overflow:hidden;font:clamp(12px,min(2.22vh,1.63vw),40px)/1.16 "Lucida Console","Courier New",monospace;letter-spacing:0}
+.xp-stop>div{max-width:81ch}
+@media(max-aspect-ratio:1/1){.overload{grid-template-columns:1fr;gap:3vh}.overload .counter{margin-top:1vh}.runaway canvas{height:39vh}.xp-stop{font-size:min(2.65vw,2.25vh)}}
