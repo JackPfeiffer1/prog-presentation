@@ -111,12 +111,13 @@ export function installStudies(el, beatNext){
   let clicks=0;
   for(const button of el.querySelectorAll('[data-dead]'))button.onclick=()=>{clicks++;el.querySelector('.click-counter').textContent=clicks+' click'+(clicks===1?'':'s')};
   const attempts=el.querySelector('.attempts span');
-  if(attempts){let trials=0,nodes=8,raf;const begin=performance.now();const run=now=>{
-    const target=Math.min(128,Math.floor((now-begin)/11));
-    while(trials<target){trials++;if(nodes<8)nodes++}
-    attempts.textContent=trials;el.querySelector('.counter>span').textContent=nodes;
-    if(trials<128)raf=requestAnimationFrame(run);
-  };raf=requestAnimationFrame(run);clean.push(()=>cancelAnimationFrame(raf))}
+  if(attempts){
+    const start=performance.now();
+    const timer=setInterval(()=>{
+      attempts.textContent=Math.floor((performance.now()-start)/11);
+    },50);
+    clean.push(()=>clearInterval(timer));
+  }
 
   const prototype=el.querySelector('[data-prototype]');
   if(prototype){
